@@ -74,6 +74,8 @@
   #pop .pw{font-size:24px;font-weight:800}
   #pop .pz{color:var(--accent);font-weight:700;font-size:20px}
   #pop .px{float:right;appearance:none;border:none;background:transparent;color:var(--muted);font-size:22px;cursor:pointer}
+  .azl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .azl a{color:var(--accent);font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px}
 </style>
 </head>
 <body>
@@ -91,6 +93,7 @@
   <div class="row" style="margin:0 0 6px"><button class="btn ghost" id="closeText">✕ Back to the questions</button></div>
   <div id="article">
   <div class="card" style="padding:12px 16px"><b>How to read:</b> tap a <span class="w">highlighted word</span> or an <span class="w2">underlined word</span> to see what it means. 🔊 It will say the word too.<br><span class="muted">Highlighted = Spelling words from this unit (Oct 30 – Nov 27 lists — practise their meanings in <a href="../spelling/">🔤 Spelling → 🧠 Meaning</a>). Underlined = helpful extra words.</span></div>
+  <div class="card" style="padding:12px 16px"><b>🌍 Learn more on A-Z Animals</b> <span class="muted">(opens a new tab)</span><div class="azl"><a href="https://a-z-animals.com/animals/millipede/" target="_blank" rel="noopener">🐛 Millipede</a><a href="https://a-z-animals.com/animals/armadillo/" target="_blank" rel="noopener">🦔 Armadillo</a><a href="https://a-z-animals.com/animals/springbok/" target="_blank" rel="noopener">🦌 Springbok</a><a href="https://a-z-animals.com/animals/ostrich/" target="_blank" rel="noopener">🪶 Ostrich</a><a href="https://a-z-animals.com/animals/monarch-butterfly/" target="_blank" rel="noopener">🦋 Monarch</a></div></div>
   <h2>Fight to Survive!</h2>
   <p class="muted">EL Education, from <i>Animal Behavior: Animal Defenses</i> by Christina Wilsdon</p>
   <p>Imagine that you are walking along a path in the woods. Suddenly you are face-to-face with a bear! Would you like to be able to leap high into the air to escape? What if you could curl up in an impenetrable, armored ball? Perhaps you would prefer to run as fast as a car? Animals have the ability to do some of these amazing things. Over many generations, they have developed both physical and behavioral defense mechanisms that allow them to survive.</p>
@@ -405,6 +408,7 @@ const ESSAY = [
  ]},
 ];
 
+const AZ = {arm:"armadillo", spr:"springbok", ost:"ostrich", mon:"monarch-butterfly", mfacts:"millipede"};
 const TABS = [
  {k:"text", t:"📄 Text", s:"Read first"},
  {k:"read", t:"📖 Questions", s:"Text → essay plan", sets:READ},
@@ -444,6 +448,7 @@ function home(){
    <div class="card">
      <div class="chips">${T.sets.map((s,i)=>`<button class="chip" aria-pressed="${i===setIdx}" data-i="${i}">${esc(s.title)}<small>${esc(s.zh)} · ${(s.qs||s.words).length}</small></button>`).join("")}</div>
      <p class="muted">${how}</p>
+     ${AZ[set.n]?`<p class="muted">🌍 More about this animal: <a href="https://a-z-animals.com/animals/${AZ[set.n]}/" target="_blank" rel="noopener">A-Z Animals → ${esc(set.title.replace("Millipede facts","Millipede"))}</a></p>`:""}
      <button class="btn wide" id="go">Start: ${esc(set.title)} (${n})</button>
    </div>
    <div class="card"><b>Report card</b> <span class="muted">— first try is what counts</span>
