@@ -45,6 +45,9 @@
   .chip:hover,.mode:hover{border-color:var(--accent)}
   .chip[aria-pressed="true"],.mode[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
   .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .ulabel{font-size:12px;color:var(--muted);font-weight:600;margin:14px 0 6px}
+  .ulabel:first-child{margin-top:0}
+  .chip .tbadge{font-size:11px;margin-top:4px}
   .mode{text-align:center;padding:14px 8px}
   .mode b{display:block;font-size:17px}
   @media (max-width:520px){.modes{grid-template-columns:1fr}}
@@ -219,18 +222,18 @@
   </div>
 
   <div class="panel">
-    <p class="label">1 · Choose practice</p>
+    <p class="label">1 · Choose topic</p>
+    <div id="units"></div>
+  </div>
+
+  <div class="panel">
+    <p class="label" id="mlabel">2 · Choose practice</p>
     <div class="modes" id="modes">
       <button class="mode" data-mode="learn" aria-pressed="true"><b>📖 Learn it</b><small>Story first: understand it, then say it</small></button>
       <button class="mode" data-mode="order" aria-pressed="false"><b>🔀 Order it</b><small>Put the 4 sentences in P‑E‑E‑L order</small></button>
       <button class="mode" data-mode="explain" aria-pressed="false"><b>💡 So what?</b><small>Find the sentence that really explains</small></button>
       <button class="mode" data-mode="write" aria-pressed="false"><b>✏️ Write it</b><small>Write your own, then check</small></button>
     </div>
-  </div>
-
-  <div class="panel">
-    <p class="label">2 · Choose topic</p>
-    <div class="chips" id="units"></div>
   </div>
 
   <button class="btn wide" id="start">Start</button>
@@ -563,12 +566,23 @@ function tag(p){ return `<span class="tag ${p.cls}" title="${p.name}">${p.k==='X
 function today(){ const d=new Date(); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 
 /* ---------- home ---------- */
-let mode = 'learn', unit = 'all';
-$('#units').innerHTML = UNITS.map(u => `<button class="chip" data-unit="${u.id}" aria-pressed="${u.id===unit}">${u.name}${u.sub?`<small>${u.sub}</small>`:''}</button>`).join('');
+/* Step 1 = one topic, step 2 = what to do with THAT topic (all four modes use it). */
+let mode = 'learn', topic = null;
+function drawTopics(){
+  if(!topic){ const lw = store.writes.slice(-1)[0];          // open on the topic he wrote last
+    topic = (lw && TOPICS.find(t => t.title === lw.title)) || TOPICS[0]; }
+  $('#units').innerHTML = UNITS.filter(u => u.id !== 'all').map(u => {
+    const ts = TOPICS.filter(t => t.unit === u.id); if(!ts.length) return '';
+    return `<p class="ulabel">${esc(u.name)} · ${esc(u.sub||'')}</p><div class="chips">` +
+      ts.map(t => `<button class="chip" data-id="${t.id}" aria-pressed="${t===topic}">${esc(t.title)}${topicBadge(t)}</button>`).join('') + `</div>`;
+  }).join('');
+  $('#mlabel').textContent = '2 · Choose practice — ' + topic.title;
+  $('#start').textContent = 'Start: ' + MODE_NAME[mode] + ' · ' + topic.title + ' →';
+}
 $('#modes').onclick = e => { const b=e.target.closest('.mode'); if(!b) return; mode=b.dataset.mode;
-  document.querySelectorAll('.mode').forEach(m => m.setAttribute('aria-pressed', m===b)); };
-$('#units').onclick = e => { const b=e.target.closest('.chip'); if(!b) return; unit=b.dataset.unit;
-  document.querySelectorAll('.chip').forEach(m => m.setAttribute('aria-pressed', m===b)); };
+  document.querySelectorAll('.mode').forEach(m => m.setAttribute('aria-pressed', m===b)); drawTopics(); };
+$('#units').onclick = e => { const b=e.target.closest('.chip'); if(!b) return;
+  topic = TOPICS.find(t => t.id === b.dataset.id); drawTopics(); };
 
 /* ---------- my paragraphs, shown under each topic ---------- */
 const wtotal = w => w.fb && w.fb.scores ? RUBRIC.reduce((a,r) => a + (w.fb.scores[r.k]||0), 0) + '/25' : (w.sent ? 'sent' : 'not sent');
@@ -616,8 +630,9 @@ function bindTopicLog(t){
 }
 
 function renderLog(){
+  drawTopics();
   const L = store.log.slice(-10).reverse();
-  $('#log').innerHTML = L.length ? L.map(r => `<li><span>${r.date} · ${MODE_NAME[r.mode]}${r.redo?' <span class="redo">(redo)</span>':''}</span><span class="s">${r.mode==='write' && r.id ? (r.sent || (store.writes.find(w=>w.id===r.id)||{}).sent ? '📤 sent' : 'not sent') : r.score+'/'+r.total}</span></li>`).join('')
+  $('#log').innerHTML = L.length ? L.map(r => `<li><span>${r.date} · ${r.topic ? esc(r.topic)+' · ' : ''}${MODE_NAME[r.mode]}${r.redo?' <span class="redo">(redo)</span>':''}</span><span class="s">${r.mode==='write' && r.id ? (r.sent || (store.writes.find(w=>w.id===r.id)||{}).sent ? '📤 sent' : 'not sent') : r.score+'/'+r.total}</span></li>`).join('')
     : '<li class="muted">No scores yet.</li>';
   /* home: my paragraphs grouped by topic (the same list also shows inside each topic) */
   const wasOpen = new Set([...document.querySelectorAll('#wlist details.tgrp')].filter(d => d.open).map(d => d.dataset.title));
@@ -653,10 +668,10 @@ fetchFeedback();
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') fetchFeedback(); });
 
 $('#start').onclick = () => {
-  const pool = TOPICS.filter(t => unit==='all' || t.unit===unit);
-  if(mode==='learn') go(() => startLearn(pool));
-  else if(mode==='write') go(() => startWrite(pool));
-  else go(() => startQuiz(mode, shuffle(pool), false));
+  const t = topic;
+  if(mode==='learn') go(() => renderLearn(t));
+  else if(mode==='write') go(() => renderWrite(t));
+  else go(() => startQuiz(mode, [t], false));
 };
 /* Each screen inside a session is pushed on NAV and into browser history,
    so ✕ and the iPad's back swipe go one screen back (topic → topic list → home). */
@@ -784,13 +799,15 @@ function renderLearn(t, pool){
     ${storyHTML(t)}
     <div class="say"><b>🗣️ Say it to Mum</b><br>Cover the chain. Tell Mum the fact, then:<br><i>"This meant that ______, so ______."</i></div>
     <div class="row">
-      <button class="btn" id="lwrite">✏️ Now write it</button>
-      <button class="btn ghost" id="lback">Other topics</button>
+      <button class="btn ghost" id="lorder">🔀 Order it</button>
+      <button class="btn ghost" id="lexpl">💡 So what?</button>
+      <button class="btn" id="lwrite">✏️ Write it</button>
     </div>
     ${topicLogHTML(t)}`;
   bindTopicLog(t);
   $('#lwrite').onclick = () => go(() => renderWrite(t));
-  $('#lback').onclick = back;
+  $('#lorder').onclick = () => go(() => startQuiz('order', [t], false));
+  $('#lexpl').onclick = () => go(() => startQuiz('explain', [t], false));
   window.scrollTo(0,0);
 }
 
@@ -889,7 +906,7 @@ function renderExplain(t){
 function finish(){
   $('#barfill').style.width = '100%';
   const total = S.items.length;
-  store.log.push({date:today(), mode:S.mode, score:S.firstTry, total, redo:S.redo});
+  store.log.push({date:today(), mode:S.mode, score:S.firstTry, total, redo:S.redo, topic:S.items.length===1 ? S.items[0].title : undefined});
   save();
   $('#score').textContent = `${S.firstTry} / ${total}`;
   const pct = Math.round(S.firstTry/total*100);
@@ -980,7 +997,7 @@ function renderCheck(t, base){
   const w = {id:newId(), date:today(), title:t.title, q:t.q, parts, text: real.filter(Boolean).join(' ')};
   if(base) w.prev = base.id;
   store.writes.push(w);
-  store.log.push({date:today(), mode:'write', sent:false, id:w.id});
+  store.log.push({date:today(), mode:'write', sent:false, id:w.id, topic:t.title});
   save();
   $('#barfill').style.width = '100%';
   $('#card').innerHTML = `
