@@ -94,6 +94,36 @@
   .rc li:first-child{border-top:none}
   .rc .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rc .dim{color:var(--muted);font-size:13px}
+
+  /* ---- read / understand card (same flow as History Words) ---- */
+  .fc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:44px 22px 30px;min-height:min(62vh,440px);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .fc .cue{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 18px}
+  .fc .em2{font-size:46px;line-height:1;margin:0 0 10px}
+  .fc .word{font-size:clamp(34px,8.5vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+  .fc .pos2{margin-top:8px;color:var(--muted);font-style:italic;font-size:15px}
+  .fc .zh2{margin-top:16px;font-size:clamp(22px,5.5vw,30px);font-weight:700}
+  .fc .en2{margin-top:8px;font-size:clamp(16px,4vw,20px);color:var(--muted);max-width:32ch;line-height:1.45}
+  .fc .ex2{margin-top:10px;font-size:16px;max-width:34ch;line-height:1.45}
+  .timer{margin-top:26px;width:64px;height:64px;border-radius:50%;border:3px solid var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;animation:pop .9s ease-in-out infinite}
+  @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .rate{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .rate button{appearance:none;font:inherit;font-weight:700;font-size:17px;cursor:pointer;border-radius:16px;padding:18px 12px;border:2px solid;background:transparent}
+  .rate .ok{color:var(--good);border-color:var(--good)}
+  .rate .no{color:var(--bad);border-color:var(--bad)}
+  .rate .ok.picked{background:var(--good);color:var(--card)}
+  .rate .no.picked{background:var(--bad);color:var(--card)}
+  .rate button.faded{opacity:.3}
+  .rate small{display:block;font-weight:500;font-size:12px;opacity:.75;margin-top:2px}
+  .keys{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
+  .burst{position:absolute;left:50%;top:50%;font-size:110px;line-height:1;pointer-events:none;
+    transform:translate(-50%,-50%) scale(.3);opacity:0;animation:burst 1s ease-out forwards}
+  @keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+    50%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+  .misslist{list-style:none;padding:0;margin:0 0 18px}
+  .misslist li{padding:11px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .misslist span{color:var(--muted);font-size:14px;text-align:right}
 </style>
 </head>
 <body>
@@ -103,7 +133,7 @@
 <section id="setup">
   <a class="homelink" href="../">&larr; Back to home</a>
   <h1>Kai's Literacy Vocab Quiz</h1>
-  <p class="sub">Same kind of test as school. Typing counts — spell it right!</p>
+  <p class="sub">Do them in order: 🗣 Read → 💡 Understand → ✏️ Spell → 📝 Mock test.</p>
 
   <div class="panel">
     <p class="label">Pick a list</p>
@@ -115,8 +145,10 @@
   <div class="panel">
     <p class="label">What to do</p>
     <div class="modes">
-      <button class="mode" id="mTest" aria-pressed="true">📝 Mock test<small>Like the real quiz · 10 points</small></button>
-      <button class="mode" id="mSpell" aria-pressed="false">✏️ Spell all 10<small>Hear it, read it, type it</small></button>
+      <button class="mode" data-m="read" aria-pressed="true">1 · 🗣 Read<small>Read it out loud, then listen</small></button>
+      <button class="mode" data-m="und" aria-pressed="false">2 · 💡 Understand<small>Think 5 s — do you know the meaning?</small></button>
+      <button class="mode" data-m="spell" aria-pressed="false">3 · ✏️ Spell all 10<small>Hear it, read it, type it</small></button>
+      <button class="mode" data-m="test" aria-pressed="false">4 · 📝 Mock test<small>Like the real quiz · 10 points</small></button>
     </div>
   </div>
 
@@ -137,6 +169,35 @@
   <div class="panel paper" id="p3"></div>
   <button class="btn wide" id="submit">Hand it in ✓</button>
   <button class="btn wide ghost" id="again" style="margin-top:10px" hidden>New test (different questions) ↻</button>
+</section>
+
+<!-- ============ READ / UNDERSTAND ============ -->
+<section id="flash" hidden>
+  <div class="sticky"><button class="btn ghost" id="fQuit">✕ Quit</button><b id="fCount"></b></div>
+  <div class="bar"><i id="fBar"></i></div>
+  <div class="fc" id="fCard">
+    <p class="cue" id="fCue"></p>
+    <p class="em2" id="fEm"></p>
+    <p class="word" id="fWord"></p>
+    <p class="pos2" id="fPos"></p>
+    <p class="zh2" id="fZh" hidden></p>
+    <p class="en2" id="fEn" hidden></p>
+    <p class="ex2" id="fEx" hidden></p>
+    <div class="timer" id="fTimer" hidden>5</div>
+    <div id="fReplay" style="margin-top:22px" hidden><button class="speak" id="fHear">🔊 Hear it again</button></div>
+  </div>
+  <div class="rate" id="fRate" hidden><button class="ok" id="rOk"></button><button class="no" id="rNo"></button></div>
+  <p class="keys">tap the card or space = skip the wait · 1 = got it · 2 = practice again</p>
+</section>
+
+<section id="fDone" hidden>
+  <div class="panel">
+    <div class="score" id="fScore"></div>
+    <p class="scoresub" id="fSub"></p>
+    <ul class="misslist" id="fMiss"></ul>
+    <button class="btn wide" id="fAgain" hidden>Practice the missed words →</button>
+  </div>
+  <button class="btn ghost wide" id="fHome">Back to start</button>
 </section>
 
 <!-- ============ SPELLING ============ -->
@@ -214,12 +275,19 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'
 const norm = s => s.trim().toLowerCase().replace(/[’']/g,"'").replace(/[.!?,]+$/,"");
 const isRight = (typed, w) => [w.w, ...w.alts].includes(norm(typed));
 
-function say(t){ try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang="en-US"; u.rate=.85; speechSynthesis.speak(u);}catch(e){} }
+let voice = null;
+function pickVoice(){
+  const all = speechSynthesis.getVoices(); if (!all.length) return;
+  const us = all.filter(v => /^en[-_]US/i.test(v.lang));
+  voice = us.find(v => v.name.includes("Samantha")) || us[0] || all.find(v => /^en(-|_)/i.test(v.lang));
+}
+try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
+function say(t){ try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); if (voice) u.voice = voice; u.lang = voice ? voice.lang : "en-US"; u.rate=.85; speechSynthesis.speak(u);}catch(e){} }
 function log(){ try{ return JSON.parse(localStorage.getItem(STORE)) || []; }catch(e){ return []; } }
 function addLog(r){ try{ const l = log(); l.push(r); localStorage.setItem(STORE, JSON.stringify(l.slice(-300))); }catch(e){} }
 
 let cur = LISTS.length - 1;          // open on the newest list
-let mode = "test";
+let mode = "read";
 const words = () => LISTS[cur].words.map(W);
 
 /* ---------- setup ---------- */
@@ -233,9 +301,11 @@ function drawSetup(){
   $("preview").querySelectorAll("li").forEach(li => li.onclick = () => say(li.dataset.w));
   drawReport();
 }
-$("mTest").onclick = () => { mode="test"; $("mTest").setAttribute("aria-pressed","true"); $("mSpell").setAttribute("aria-pressed","false"); };
-$("mSpell").onclick = () => { mode="spell"; $("mSpell").setAttribute("aria-pressed","true"); $("mTest").setAttribute("aria-pressed","false"); };
-$("start").onclick = () => mode === "test" ? startTest() : startSpell();
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => {
+  mode = b.dataset.m;
+  document.querySelectorAll(".mode").forEach(x => x.setAttribute("aria-pressed", x===b));
+});
+$("start").onclick = () => mode === "test" ? startTest() : mode === "spell" ? startSpell() : startFlash(words(), false);
 
 function drawReport(){
   const l = log();
@@ -243,11 +313,12 @@ function drawReport(){
   const date = r => r ? new Date(r.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"}) : "";
   let h = "<ul class='rc'>";
   LISTS.forEach(L => {
-    ["test","spell"].forEach(m => {
-      const runs = l.filter(r => r.list===L.n && r.mode===m);
+    const NAME = {read:"🗣 Read", und:"💡 Understand", spell:"✏️ Spell", test:"📝 Mock test"};
+    ["read","und","spell","test"].forEach(m => {
+      const runs = l.filter(r => r.list===L.n && r.mode===m && !r.retry);
       if (!runs.length) return;
       const f = runs[0], last = runs[runs.length-1];
-      h += `<li><span>List ${L.n} · ${m==="test"?"📝 Mock test":"✏️ Spell"}<br><span class="dim">first try ${date(f)}${f.miss.length?" · missed: "+f.miss.join(", "):""}</span></span>
+      h += `<li><span>List ${L.n} · ${NAME[m]}<br><span class="dim">first try ${date(f)}${f.miss.length?" · missed: "+f.miss.join(", "):""}</span></span>
             <span class="val">${fmt(f)}<br><span class="dim">latest ${fmt(last)} · ${runs.length}×</span></span></li>`;
     });
   });
@@ -260,7 +331,7 @@ function drawReport(){
    Part 2: match word to definition (3 words)
    Part 3: meaning + your own sentence (3 words, ½ + ½ each)          */
 let T = null;
-function show(id){ ["setup","test","spell"].forEach(s => $(s).hidden = s!==id); scrollTo(0,0); }
+function show(id){ ["setup","test","spell","flash","fDone"].forEach(s => $(s).hidden = s!==id); scrollTo(0,0); }
 
 function startTest(){
   const ws = shuffle(words());
@@ -397,6 +468,86 @@ function nextSpell(){
   $("sHome").onclick = () => { show("setup"); drawSetup(); };
 }
 $("sQuit").onclick = () => { show("setup"); drawSetup(); };
+
+/* ---------- 🗣 Read / 💡 Understand (same flow as History Words) ----------
+   Read: word + meaning shown, he reads it out loud for 5 s, then hears it and rates himself.
+   Understand: only the word (spoken), 5 s to think, then the meaning shows and he rates himself.
+   The missed words can be redone; a redo doesn't go on the report card. */
+let F = null, fTimer = null;
+function startFlash(list, retry){
+  F = { m: mode, q: shuffle(list), i:0, res:[], retry, phase:0 };
+  show("flash"); flashStep();
+}
+function flashStep(){
+  clearTimeout(fTimer); clearInterval(fTimer);
+  document.querySelectorAll(".burst").forEach(e => e.remove());
+  const w = F.q[F.i]; F.phase = 0;
+  $("fCount").textContent = `${F.i+1} / ${F.q.length}`;
+  $("fBar").style.width = (F.i / F.q.length * 100) + "%";
+  $("fEm").textContent = w.em; $("fWord").textContent = w.w; $("fPos").textContent = w.pos;
+  $("fZh").textContent = w.zh; $("fEn").textContent = w.def; $("fEx").textContent = "“" + w.ex + "”";
+  const showMeaning = F.m === "read";
+  ["fZh","fEn"].forEach(id => $(id).hidden = !showMeaning);
+  $("fEx").hidden = true; $("fRate").hidden = true; $("fReplay").hidden = true;
+  $("fCue").textContent = showMeaning ? "READ IT OUT LOUD" : "WHAT DOES IT MEAN?";
+  if (!showMeaning) say(w.w);
+  let left = 5; const t = $("fTimer"); t.hidden = false; t.textContent = left;
+  fTimer = setInterval(() => { left--; if (left <= 0) flashReveal(); else t.textContent = left; }, 1000);
+}
+function flashReveal(){
+  if (F.phase !== 0) return;
+  clearInterval(fTimer); F.phase = 1;
+  const w = F.q[F.i];
+  $("fTimer").hidden = true; $("fReplay").hidden = false;
+  ["fZh","fEn","fEx"].forEach(id => $(id).hidden = false);
+  say(w.w);
+  if (F.m === "read"){
+    $("fCue").textContent = "NOW LISTEN";
+    $("rOk").innerHTML = "👍 Read it well<small>smooth, no stumble</small>";
+    $("rNo").innerHTML = "🔁 Practice again<small>wrong or stuck</small>";
+  } else {
+    $("fCue").textContent = "ANSWER";
+    $("rOk").innerHTML = "✅ I knew it<small>said the meaning</small>";
+    $("rNo").innerHTML = "❌ Didn't know<small>couldn't remember</small>";
+  }
+  ["rOk","rNo"].forEach(id => $(id).classList.remove("picked","faded"));
+  $("fRate").hidden = false;
+}
+const HAPPY = ["😄","🤩","😎","🥳","👏"], SERIOUS = ["🧐","😐","🤔","😤"];
+function flashRate(ok){
+  if (F.phase !== 1) return; F.phase = 2;
+  $(ok?"rOk":"rNo").classList.add("picked"); $(ok?"rNo":"rOk").classList.add("faded");
+  const face = document.createElement("div"); face.className = "burst";
+  const set = ok ? HAPPY : SERIOUS; face.textContent = set[Math.floor(Math.random()*set.length)];
+  $("fCard").appendChild(face);
+  F.res.push({w:F.q[F.i], ok});
+  fTimer = setTimeout(() => { F.i++; F.i < F.q.length ? flashStep() : flashFinish(); }, 1000);
+}
+function flashFinish(){
+  clearTimeout(fTimer); speechSynthesis.cancel();
+  const right = F.res.filter(r => r.ok).length, miss = F.res.filter(r => !r.ok).map(r => r.w);
+  addLog({list:LISTS[cur].n, mode:F.m, score:right, max:F.res.length, miss:miss.map(w=>w.w), retry:F.retry, t:Date.now()});
+  $("fScore").textContent = `${right}/${F.res.length}`;
+  $("fSub").textContent = (F.retry ? "Extra practice — not on the report card." : right===F.res.length ? "🏆 All of them!" : "Good work.")
+    + (miss.length ? (F.m==="read" ? " Read these again:" : " Remember these meanings:") : "")
+    + (!F.retry && !miss.length ? (F.m==="read" ? " Next: 💡 Understand." : " Next: ✏️ Spell.") : "");
+  $("fMiss").innerHTML = miss.map(w => `<li><b>${w.em} ${w.w}</b><span>${w.zh} · ${esc(w.def)}</span></li>`).join("");
+  $("fAgain").hidden = !miss.length;
+  $("fAgain").onclick = () => { mode = F.m; startFlash(miss, true); };
+  show("fDone");
+}
+$("rOk").onclick = () => flashRate(true);
+$("rNo").onclick = () => flashRate(false);
+$("fHear").onclick = e => { e.stopPropagation(); say(F.q[F.i].w); };
+$("fCard").onclick = () => { if (F && F.phase === 0) flashReveal(); };
+$("fQuit").onclick = () => { clearInterval(fTimer); clearTimeout(fTimer); speechSynthesis.cancel(); show("setup"); drawSetup(); };
+$("fHome").onclick = () => { show("setup"); drawSetup(); };
+document.addEventListener("keydown", e => {
+  if ($("flash").hidden) return;
+  if (e.key === " " || e.key === "Enter"){ e.preventDefault(); F.phase === 0 ? flashReveal() : say(F.q[F.i].w); }
+  if (e.key === "1") flashRate(true);
+  if (e.key === "2") flashRate(false);
+});
 
 drawSetup();
 </script>
