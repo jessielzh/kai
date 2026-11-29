@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Kai's Animal Defenses Review</title>
+<style>
+  :root{
+    --bg:#f6f3ec; --card:#fffdf8; --ink:#232019; --muted:#6f6758;
+    --line:#e3dcce; --accent:#8a5a2b; --accent-soft:#f0e3d2;
+    --good:#2f7d52; --bad:#b4521f; --shadow:0 1px 2px rgba(35,32,25,.06),0 8px 24px rgba(35,32,25,.07);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#17150f; --card:#221f18; --ink:#f2ece0; --muted:#a79c88;
+      --line:#38332a; --accent:#e0b07a; --accent-soft:#33291d;
+      --good:#6fcf97; --bad:#f0a373; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+  .homelink{display:inline-block;margin:0 0 10px;font-size:14px;color:var(--muted);text-decoration:none}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .tab,.chip{appearance:none;font:inherit;font-weight:700;cursor:pointer;background:transparent;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:14px;padding:11px 6px;text-align:center}
+  .tab small,.chip small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+  .tab[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .btn{appearance:none;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:var(--bg);border:none;border-radius:14px;padding:14px 20px;font-size:17px}
+  .btn.ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line);font-weight:600}
+  .btn.wide{width:100%}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .row .btn{flex:1}
+  .prog{font-size:13px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between}
+  .q{font-size:19px;font-weight:600;margin:0 0 12px}
+  .quote{border-left:4px solid var(--accent);padding:6px 12px;margin:0 0 12px;background:var(--accent-soft);border-radius:0 10px 10px 0;font-style:italic}
+  .opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;cursor:pointer;background:transparent;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+  .opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+  .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+  .opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+  .fb{margin-top:6px;padding:10px 12px;border-radius:12px;font-size:15px}
+  .fb.ok{background:color-mix(in srgb,var(--good) 12%,transparent)}
+  .fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+  .big{font-size:40px;font-weight:800;text-align:center;margin:16px 0 4px}
+  .center{text-align:center}
+  .count{font-size:54px;font-weight:800;color:var(--accent);text-align:center;margin:8px 0;cursor:pointer}
+  .zh{color:var(--accent);font-weight:700;font-size:22px;text-align:center}
+  .def{text-align:center;color:var(--ink);margin:6px 0}
+  .ex{text-align:center;color:var(--muted);font-style:italic;font-size:15px}
+  .score{font-size:44px;font-weight:800;text-align:center;margin:6px 0}
+  .muted{color:var(--muted);font-size:14px}
+  ul.miss{padding-left:20px;margin:8px 0}
+  table.rep{width:100%;border-collapse:collapse;font-size:14px}
+  table.rep td,table.rep th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
+  .textbtn{position:fixed;right:14px;bottom:14px;z-index:5;box-shadow:var(--shadow)}
+  #reader{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;display:none}
+  #reader .wrap{padding-bottom:90px}
+  #reader h3{margin:20px 0 4px;color:var(--accent)}
+  #reader h4{margin:14px 0 2px}
+  #reader p{margin:6px 0}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-bottom:8px}
+  .tab{padding:11px 4px}
+  .w{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:5px;padding:0 3px;cursor:pointer}
+  .w2{border-bottom:2px dotted var(--accent);cursor:pointer}
+  #article p{line-height:1.75}
+  #pop{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;z-index:20;display:none;
+    background:var(--card);border:1.5px solid var(--accent);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+  #pop .pw{font-size:24px;font-weight:800}
+  #pop .pz{color:var(--accent);font-weight:700;font-size:20px}
+  #pop .px{float:right;appearance:none;border:none;background:transparent;color:var(--muted);font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="homelink" href="../">← Kai's Practice</a>
+  <h1>🐛 Animal Defenses</h1>
+  <p class="sub">English · Module: Animal Defense Mechanisms · Millipede essay</p>
+  <div class="tabs" id="tabs"></div>
+  <div id="main"></div>
+</div>
+
+<button class="btn textbtn" id="openText">📄 Read the text</button>
+
+<div id="reader"><div class="wrap">
+  <div class="row" style="margin:0 0 6px"><button class="btn ghost" id="closeText">✕ Back to the questions</button></div>
+  <div id="article">
+  <div class="card" style="padding:12px 16px"><b>How to read:</b> tap a <span class="w">highlighted word</span> or an <span class="w2">underlined word</span> to see what it means. 🔊 It will say the word too.<br><span class="muted">Highlighted = Spelling words from this unit (Oct 30 – Nov 27 lists — practise their meanings in <a href="../spelling/">🔤 Spelling → 🧠 Meaning</a>). Underlined = helpful extra words.</span></div>
+  <h2>Fight to Survive!</h2>
+  <p class="muted">EL Education, from <i>Animal Behavior: Animal Defenses</i> by Christina Wilsdon</p>
+  <p>Imagine that you are walking along a path in the woods. Suddenly you are face-to-face with a bear! Would you like to be able to leap high into the air to escape? What if you could curl up in an impenetrable, armored ball? Perhaps you would prefer to run as fast as a car? Animals have the ability to do some of these amazing things. Over many generations, they have developed both physical and behavioral defense mechanisms that allow them to survive.</p>
+  <h3>Physical Defense Mechanisms</h3>
+  <h4>A Tough Exterior</h4>
+  <p>Did you know that knights, from long ago, used armor to protect themselves from enemies during battle? Today, some animals still protect themselves with external structures similar to a knight's armor. The millipede, a wormlike arthropod with many legs, uses its hard exoskeleton to protect itself. When faced with danger, the millipede curls up in a tight coil. This keeps it safe from predators, such as birds, toads, and badgers.</p>
+  <p>The three-banded armadillo's name means "little armored one." It also relies on a tough external shell for protection. An armadillo can run amazingly fast when threatened by a predator. However, it is more likely to curl up into a tough ball that predators can't penetrate.</p>
+  <h4>Hide and Seek</h4>
+  <p>The ostrich has a very odd defense mechanism. When faced with danger, the ostrich flops down and stretches its neck flat along the ground. Since the head and neck are lightly colored, they blend into the sandy soil. From a distance, only the ostrich's body can be seen. For that reason, people have sometimes thought that the ostrich was actually hiding its head in the sand. This is a myth. The ostrich's head is always exposed on top of the ground. It is just well camouflaged!</p>
+  <p>Many animal babies also use camouflage. Springbok fawns stay hidden in the brush before they join the herd with their mother. Their tawny coats blend into the background, making it difficult for predators to see them.</p>
+  <h4>Warning! Stay Away!</h4>
+  <p>In addition to external structures, many animals also have internal structures that help them survive. The yellow-spotted millipede produces a toxic fluid, hydrogen cyanide, when threatened. Hydrogen cyanide is not only poisonous, it also has a foul smell. Like other animals that taste or smell bad, the yellow spots on the outside of the millipede's body send a clear warning about the poison inside its body. The distinctive colors send a warning: "Eat me, and you'll be sorry!"</p>
+  <p>Similarly, the bright yellow, white, and black bands of the monarch caterpillar warn predators not to eat this little creature. When it emerges, the monarch caterpillar eats only the milkweed leaf. Milkweed has a toxic chemical in it. Monarch caterpillars eat the poisonous milkweed leaves and incorporate the milkweed toxins into their bodies. This makes the caterpillar's body taste bitter. Even when the caterpillar transforms into a butterfly, the toxins stay inside its body. Animals that ingest a monarch get very sick. Predators, especially birds, will not make that mistake more than once! Both the warning coloration of their bodies and their toxicity help monarchs to survive.</p>
+  <h3>Behavioral Defense Mechanisms</h3>
+  <h4>Peek-a-Boo</h4>
+  <p>Animals may also have special behaviors that help them survive. If the three-banded armadillo's coat of armor isn't enough to discourage a hungry predator, it also has another line of defense. Instead of closing completely into a tight ball, this armadillo leaves a small gap between its shells. When a persistent predator inserts a paw or a snout, the armadillo quickly snaps its shells shut. Ouch! The attacker is startled or injured and hopefully goes looking for a meal elsewhere.</p>
+  <h4>Ready, Set, Go!</h4>
+  <p>If you can't fight, run! Fleeing from predators is a very effective defensive behavior. For example, an adult springbok can run almost as fast as a car on a highway. Springbok are among the top ten speediest animals in the world! That's important since one of their primary predators, the cheetah, is too. Springbok really need to run fast in order to survive and avoid becoming a cheetah's dinner!</p>
+  <p>Ostriches also use speed to escape from predators. They are strong runners with long, powerful legs. They can cover great distances without much effort. In fact, ostriches have the longest legs of any bird. They are the fastest birds in the world! Even though ostriches have wings, they can't fly to escape from predators. Instead, they use their wings like rudders on boats to help steer their bodies as they move swiftly across the land.</p>
+  <h4>Safety in Numbers</h4>
+  <p>The springbok's tendency to live in large groups or herds is another defensive behavior. Being part of a herd has benefits. In a herd, many eyes, ears, and noses are alert for danger. A cheetah slinking through tall grass could easily be missed by some members of the herd. However, one alert springbok is all that is needed to set the whole herd in motion! There is also safety in numbers. Many animals moving at once can confuse a predator and make it difficult to choose only one springbok to chase. The odds of being eaten are much lower when an animal is in a group of one hundred!</p>
+  <p>Ostriches live in groups for similar reasons. Their long necks and keen vision allow them to see for great distances. One ostrich can warn others when a predator approaches. The ostrich flock also works together to raise their young. The dominant male and female then take primary responsibility for hatching the flock's eggs in a community nest. That is another advantage of living in a group. There is a lot of help for raising babies!</p>
+  <h4>Amazing Defenses</h4>
+  <p>Predators are constantly looking for food, and prey like millipedes, armadillos, ostriches, butterflies, and springbok want to avoid being eaten! Defense mechanisms increase their chances of survival. Some animals have special internal and external physical structures that help them survive, like the armadillo's tough shell or the poison-producing glands of the yellow spotted millipede. Many also use behaviors like fleeing or living in herds to protect themselves. These body structures and defensive behaviors have evolved over a long period of time to give animals their best chance at survival. Just imagine the defense mechanisms these animals might develop in another thousand years!</p>
+  <h3>Kai's notes: Millipede (A-Z Animals)</h3>
+  <p><b>Looks:</b> long, segmented body, up to about 35 cm; 2 pairs of legs on most segments; hard exoskeleton; usually black or brown, some with bright warning colors.<br>
+  <b>Habitat:</b> moist, dark places — forest floor, under logs and leaves, even damp bathrooms and basements.<br>
+  <b>Eats:</b> decaying (rotting) wood and leaves.<br>
+  <b>Predators:</b> ants, toads, birds, small mammals (mice, shrews, badgers).<br>
+  <b>Defenses:</b> rolls into a hard ball; oozes sticky or smelly poison from glands on its sides.<br>
+  <b>Not an insect:</b> an arthropod and an invertebrate (no backbone). Very ancient.</p>
+  </div>
+</div></div>
+<div id="pop"></div>
+
+<script>
+const STORE = "kai-animal-defenses-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="en-US"; u.rate=.85; speechSynthesis.speak(u);}catch(e){} }
+const log = () => { try{ return JSON.parse(localStorage.getItem(STORE)) || []; }catch(e){ return []; } };
+function addLog(r){ try{ const l=log(); l.push(r); localStorage.setItem(STORE, JSON.stringify(l.slice(-300))); }catch(e){} }
+
+/* ---------- 📖 READ: "Fight to Survive!" + millipede research ---------- */
+// a = index of the right option (options are shuffled when shown). why = evidence shown after answering.
+// Each animal set walks through Kai's Informational Writing Plan using the text:
+// focus statement → evidence → explain (predator's reaction) → which detail belongs → paraphrase → linking.
+const PARA = "Which is the best way to write this IN YOUR OWN WORDS?";
+const COPY = "Copying the text word for word is not allowed in your essay — change the words but keep the meaning.";
+const READ = [
+ {n:"arm", title:"Armadillo", zh:"犰狳 · 练写作计划", qs:[
+  {q:"You are writing an essay about the three-banded armadillo. Which is the best FOCUS STATEMENT?",
+   o:["Three-banded armadillos have two main defense mechanisms: they curl into a tough ball, and they snap their shells shut on a predator.",
+      "Three-banded armadillos have a tough shell, and their name means “little armored one.”",
+      "Three-banded armadillos curl into a ball, run fast, hide in the sand, and live in herds.",
+      "Three-banded armadillos are amazing animals with many interesting features."],a:0,
+   why:"A focus statement names exactly TWO defense mechanisms. B has only one defense + a fun fact; C lists too many (and some are other animals'); D names none."},
+  {q:"Defense 1 is curling into a tough ball. Which sentence from the text BEST supports that the ball protects the armadillo?",
+   o:["“It is more likely to curl up into a tough ball that predators can't penetrate.”",
+      "“The three-banded armadillo's name means ‘little armored one.’”",
+      "“An armadillo can run amazingly fast when threatened by a predator.”",
+      "“Knights, from long ago, used armor to protect themselves from enemies.”"],a:0,
+   why:"Best evidence shows the defense AND that it works: predators “can't penetrate” the ball."},
+  {q:"EXPLAIN: How does curling into a ball help the armadillo survive?",
+   o:["The predator can't bite through the hard shell, so it gives up and leaves.",
+      "The ball rolls away faster than the predator can run.",
+      "The predator can't see the armadillo once it is a ball.",
+      "The ball tastes bitter, so the predator spits it out."],a:0,
+   why:"Explain = what the PREDATOR does: it can't get through the armor, so it gives up. (C is camouflage, D is poison — other defenses.)"},
+  {q:"Defense 2 is “Peek-a-Boo.” WHEN does the armadillo snap its shells shut?",
+   o:["When a persistent predator pushes a paw or snout into the small gap",
+      "As soon as it sees a predator coming",
+      "When it is running away from a predator",
+      "When it is too tired to keep running"],a:0,
+   why:"“When a persistent predator inserts a paw or a snout, the armadillo quickly snaps its shells shut.” — this answers How/when on your plan."},
+  {q:PARA, quote:"“The attacker is startled or injured and hopefully goes looking for a meal elsewhere.”",
+   o:["The surprised or hurt predator will probably leave and find food somewhere else.",
+      "The attacker is startled or injured and goes looking for a meal elsewhere.",
+      "The predator gets hurt, so it eats the armadillo somewhere else.",
+      "The armadillo is startled and goes looking for a meal."],a:0,
+   why:COPY+" C and D change the meaning."},
+  {q:"Which detail does NOT belong in the Peek-a-Boo paragraph?",
+   o:["Its name means “little armored one.”",
+      "It leaves a small gap between its shells.",
+      "It snaps its shells shut on a paw or snout.",
+      "The attacker is startled or injured."],a:0,
+   why:"The name is a fun fact for the INTRODUCTION. Body paragraph details must be about THIS defense."},
+  {q:"Which is the best sentence to START body paragraph 2?",
+   o:["Another way the armadillo protects itself is by snapping its shells shut on a predator.",
+      "First, the armadillo curls up into a tough ball.",
+      "In conclusion, armadillos snap their shells shut.",
+      "Did you know an armadillo's name means “little armored one”?"],a:0,
+   why:"Start a new defense with a linking phrase: Another way… / The second defense mechanism is…"},
+ ]},
+ {n:"spr", title:"Springbok", zh:"跳羚 · 练写作计划", qs:[
+  {q:"Which is the best FOCUS STATEMENT for a springbok essay?",
+   o:["Springbok have two main defense mechanisms: they run away very fast, and they live in large herds.",
+      "Springbok are very fast animals that are often eaten by cheetahs.",
+      "Springbok run fast, live in herds, hide in the brush, and curl into a ball.",
+      "Springbok live in groups because there is a lot of help for raising babies."],a:0,
+   why:"Two defense mechanisms, clearly named. C is too many (and wrong); D is about ostriches raising young, not a defense."},
+  {q:"Which sentence BEST shows HOW fast a springbok is?",
+   o:["“An adult springbok can run almost as fast as a car on a highway.”",
+      "“If you can't fight, run!”",
+      "“Springbok really need to run fast in order to survive.”",
+      "“Fleeing from predators is a very effective defensive behavior.”"],a:0,
+   why:"Pick the most SPECIFIC evidence: “as fast as a car on a highway” is a real detail. The others are general."},
+  {q:"EXPLAIN: Why is speed SO important for the springbok?",
+   o:["Its main predator, the cheetah, is also one of the fastest animals.",
+      "Springbok have no other defense mechanisms.",
+      "Springbok are too big to hide anywhere.",
+      "Running fast helps springbok find food."],a:0,
+   why:"“One of their primary predators, the cheetah, is too [among the speediest].” B is false — they also live in herds."},
+  {q:"Which TWO reasons from the text explain why a herd keeps springbok safe?",
+   o:["Many eyes, ears and noses watch for danger, AND many animals moving at once confuse the predator.",
+      "The herd fights the cheetah together, AND the adults hide the babies.",
+      "Herds can run faster than one springbok, AND they are camouflaged.",
+      "Herds find more food, AND they keep each other warm."],a:0,
+   why:"Only use details the TEXT gives. B, C and D sound possible but are not in the text."},
+  {q:"EXPLAIN: How does a cheetah respond when the whole herd starts running?",
+   o:["It gets confused and finds it hard to choose one springbok to chase.",
+      "It chases the whole herd until they are tired.",
+      "It gives up because springbok are poisonous.",
+      "It hides in the tall grass and waits for them to come back."],a:0,
+   why:"“Many animals moving at once can confuse a predator and make it difficult to choose only one springbok to chase.”"},
+  {q:PARA, quote:"“The odds of being eaten are much lower when an animal is in a group of one hundred!”",
+   o:["In a big group, each springbok is much less likely to be eaten.",
+      "The odds of being eaten are much lower in a group of one hundred.",
+      "Springbok are never eaten when they are in a group.",
+      "One hundred springbok get eaten when they are in a group."],a:0,
+   why:COPY+" Watch out for C: the text says LOWER chance, not NEVER."},
+  {q:"Which linking words fit best? “Springbok can run almost as fast as a car. ____, they live in herds to stay safe.”",
+   o:["In addition","However","In conclusion","For example"],a:0,
+   why:"You are ADDING a second defense → In addition / Also / Another way. “However” means the opposite."},
+ ]},
+ {n:"ost", title:"Ostrich", zh:"鸵鸟 · 练写作计划", qs:[
+  {q:"How many defense mechanisms does the text give the ostrich?",
+   o:["Three: camouflage, speed, and living in groups",
+      "Two: speed and flying away",
+      "One: hiding its head in the sand",
+      "Two: a tough shell and speed"],a:0,
+   why:"Hide and Seek (camouflage), Ready Set Go (speed), Safety in Numbers (groups). Check the diagram too. For an essay you pick TWO."},
+  {q:"Does the ostrich really hide its head in the sand?",
+   o:["No — its light head and neck blend into the sand, so it only LOOKS hidden.",
+      "Yes — it buries its head so predators can't see it.",
+      "Yes — it puts its head in the sand to look for food.",
+      "No — it hides its head under its wings."],a:0,
+   why:"“This is a myth. The ostrich's head is always exposed… It is just well camouflaged!”"},
+  {q:"Which sentence BEST supports that the ostrich uses camouflage?",
+   o:["“Since the head and neck are lightly colored, they blend into the sandy soil.”",
+      "“The ostrich has a very odd defense mechanism.”",
+      "“People have sometimes thought that the ostrich was actually hiding its head in the sand.”",
+      "“The ostrich flops down and stretches its neck flat along the ground.”"],a:0,
+   why:"Camouflage = blending in. D is what it DOES, but A is what makes it camouflage."},
+  {q:"Ostriches can't fly. How do they escape from predators?",
+   o:["They run fast on long, powerful legs and use their wings like rudders to steer.",
+      "They flap their wings to jump up into trees.",
+      "They run in a zigzag to dodge the predator.",
+      "They kick the predator with their long legs."],a:0,
+   why:"“Strong runners with long, powerful legs… use their wings like rudders on boats to help steer.” C and D sound real but are not in this text."},
+  {q:"EXPLAIN: How does living in a flock protect ostriches?",
+   o:["With long necks and keen eyes, one ostrich can see a predator far away and warn the others.",
+      "The flock builds a community nest that predators can't find.",
+      "All the ostriches lie flat together, so the flock is camouflaged.",
+      "The flock surrounds the predator and chases it away."],a:0,
+   why:"“Their long necks and keen vision allow them to see for great distances. One ostrich can warn others.” The nest is for eggs, not hiding."},
+  {q:PARA, quote:"“Even though ostriches have wings, they can't fly to escape from predators.”",
+   o:["Ostriches have wings, but they cannot use them to fly away from danger.",
+      "Even though ostriches have wings, they can't fly to escape.",
+      "Ostriches fly away from predators using their strong wings.",
+      "Ostriches don't have wings, so they can't fly."],a:0,
+   why:COPY},
+  {q:"Which detail does NOT belong in a paragraph about ostrich SPEED?",
+   o:["The flock works together to raise their young.",
+      "They have the longest legs of any bird.",
+      "They are the fastest birds in the world.",
+      "They use their wings like rudders to steer."],a:0,
+   why:"Raising young is about living in groups — a different paragraph."},
+ ]},
+ {n:"mon", title:"Monarch", zh:"帝王蝶 · 练写作计划", qs:[
+  {q:"Which is the best FOCUS STATEMENT for a monarch caterpillar essay?",
+   o:["Monarch caterpillars have two main defense mechanisms: bright warning colors and a toxic, bitter-tasting body.",
+      "Monarch caterpillars eat only milkweed leaves and later turn into butterflies.",
+      "Monarch caterpillars have beautiful yellow, white, and black bands.",
+      "Monarch caterpillars run fast and live in big groups."],a:0,
+   why:"Two DEFENSES. B is about food and life cycle; C is a description (good for the intro)."},
+  {q:"Where do the monarch's toxins come from?",
+   o:["The poisonous milkweed leaves it eats",
+      "Special glands that make poison, like the millipede",
+      "Its bright yellow, white and black bands",
+      "Other monarchs in its group"],a:0,
+   why:"“Monarch caterpillars eat the poisonous milkweed leaves and incorporate the milkweed toxins into their bodies.” Not glands — that's the millipede."},
+  {q:"EXPLAIN: What message do the bright bands send to predators?",
+   o:["Don't eat me — I taste bad and will make you sick.",
+      "I am too fast for you to catch.",
+      "I am hiding — you can't see me.",
+      "I am small, so I am not worth eating."],a:0,
+   why:"Warning coloration: like the millipede's “Eat me, and you'll be sorry!”"},
+  {q:"Which sentence BEST supports that predators learn to stay away from monarchs?",
+   o:["“Predators, especially birds, will not make that mistake more than once!”",
+      "“When it emerges, the monarch caterpillar eats only the milkweed leaf.”",
+      "“Milkweed has a toxic chemical in it.”",
+      "“Even when the caterpillar transforms into a butterfly, the toxins stay inside its body.”"],a:0,
+   why:"This is the predator's reaction — they learn and don't try again."},
+  {q:"Which OTHER animal in the text uses warning colors the same way?",
+   o:["The yellow-spotted millipede","The springbok fawn","The ostrich","The three-banded armadillo"],a:0,
+   why:"“The yellow spots… send a clear warning about the poison inside its body.” The fawn's coat is the opposite — it helps it HIDE."},
+  {q:PARA, quote:"“Animals that ingest a monarch get very sick.”",
+   o:["If an animal eats a monarch, it becomes very ill.",
+      "Animals that ingest a monarch get very sick.",
+      "Monarchs get very sick when they eat other animals.",
+      "Animals that see a monarch get very sick."],a:0,
+   why:COPY+" Ingest = eat."},
+ ]},
+ {n:"read3", title:"Physical or behavioral?", zh:"身体 vs 行为", qs:[
+  ...[
+   ["The millipede's hard exoskeleton",0,"It is part of the body → physical."],
+   ["The armadillo snapping its shells shut on a paw",1,"It is something the animal DOES → behavioral."],
+   ["The yellow-spotted millipede's poison glands",0,"Body part (inside the body) → physical."],
+   ["A springbok running away from a cheetah",1,"Fleeing is an action → behavioral."],
+   ["The monarch's bright yellow, white and black bands",0,"Warning colors are part of the body → physical."],
+   ["Ostriches living in a flock",1,"Living in groups is a behavior."],
+   ["The springbok fawn's tawny coat",0,"The coat's color is part of the body → physical (camouflage)."],
+   ["An ostrich flopping down and stretching its neck flat",1,"It is an action → behavioral. (Its light color is physical — it uses both!)"],
+  ].map(([t,a,why]) => ({q:"Is this a PHYSICAL (body) or BEHAVIORAL (action) defense?", quote:t, o:["Physical — part of its body","Behavioral — something it does"], a, fixed:true, why}))
+ ]},
+];
+
+/* ---------- 🧠 WORDS: History-style self-check ---------- */
+const WORDS = [
+ {n:"w1", title:"Defense words", zh:"防御主题词", words:[
+  ["predator","捕食者","an animal that hunts and eats other animals","The cheetah is the springbok's predator."],
+  ["prey","猎物","an animal that is hunted and eaten","Millipedes are prey for birds and toads."],
+  ["defense mechanism","防御机制","a body part or behavior that protects an animal","Rolling into a ball is the millipede's defense mechanism."],
+  ["survive","生存；活下来","to stay alive","Speed helps the springbok survive."],
+  ["physical","身体上的","about the body","A hard shell is a physical defense."],
+  ["behavioral","行为上的","about what an animal does","Running away is a behavioral defense."],
+  ["camouflage","伪装","colors or patterns that help an animal blend into the background","The fawn's tawny coat is good camouflage."],
+  ["exoskeleton","外骨骼","a hard covering on the outside of the body","The millipede's exoskeleton is like armor."],
+  ["arthropod","节肢动物","an animal with a hard outer shell and jointed legs","Millipedes, spiders and insects are arthropods."],
+  ["invertebrate","无脊椎动物","an animal with no backbone","A millipede is an invertebrate."],
+ ]},
+ {n:"w2", title:"Words from the text", zh:"课文难词", words:[
+  ["impenetrable","无法穿透的","impossible to get through","The armadillo curls into an impenetrable ball."],
+  ["toxic","有毒的","poisonous","The millipede makes a toxic fluid."],
+  ["foul","恶臭的；很难闻","very bad (smell or taste)","Hydrogen cyanide has a foul smell."],
+  ["distinctive","与众不同的；很显眼的","easy to notice because it is special","The distinctive yellow spots send a warning."],
+  ["persistent","坚持不懈的","keeps trying, does not give up","A persistent predator pushes its paw in."],
+  ["startled","受惊吓的","suddenly surprised or frightened","The attacker is startled when the shell snaps shut."],
+  ["flee","逃走","to run away from danger","Springbok flee from cheetahs."],
+  ["ancient","古老的","very, very old","Millipedes are ancient arthropods."],
+  ["unusual","不寻常的","not common, strange","Millipedes have unusual defense mechanisms."],
+  ["escape","逃脱","to get away from danger","Sticky poison gives the millipede time to escape."],
+ ]},
+];
+
+/* ---------- ✍️ ESSAY: paragraph sort + fix my draft ---------- */
+const PARAS = ["Introduction","Body 1: roll into a ball","Body 2: poison","Conclusion"];
+const ESSAY = [
+ {n:"mfacts", title:"Millipede facts", zh:"开头段要用的资料", qs:[
+  {q:"A millipede is an invertebrate. What does invertebrate mean?",
+   o:["An animal with no backbone","An animal with fur","An animal that lives in water","An animal with six legs"],a:0,
+   why:"In- = no; vertebrate = has a backbone (spine). Millipedes have an exoskeleton instead."},
+  {q:"Is a millipede an insect?",
+   o:["No — it is an arthropod, but not an insect","Yes, it is a kind of beetle","Yes, because it is small","No — it is a worm"],a:0,
+   why:"A-Z Animals: millipedes are arthropods, “not insects.” Insects have 6 legs."},
+  {q:"Where do millipedes usually live?",
+   o:["Moist, dark places: forest floor, under logs and leaves, even damp bathrooms","Hot dry deserts","In the ocean","High in tree tops"],a:0,
+   why:"Your notes: “moist places, forest floor, indoor damp bathrooms, basements.”"},
+  {q:"What do millipedes eat?",
+   o:["Decaying (rotting) wood and leaves","Other insects","Small birds","Fresh fruit only"],a:0,
+   why:"Your notes: “decaying wood and leaves.” Decaying = rotting, breaking down."},
+  {q:"What does a millipede's body look like?",
+   o:["Long, with many segments and two pairs of legs on most segments","Round, with 8 legs","Soft and slimy with no legs","Six legs and wings"],a:0,
+   why:"Your notes: “20–100 segments, two pairs of legs,” hard exoskeleton."},
+  {q:"Why does rolling into a ball help the millipede?",
+   o:["Its hard exoskeleton faces out and it looks like a rock, so the predator may ignore it","It can roll away faster than a bird","It makes it bigger","It makes the millipede invisible"],a:0,
+   why:"Your plan: “looks like a rock, not food, so the predator might ignore it.”"},
+  {q:"How does a millipede's sticky poison help it?",
+   o:["It slows the predator down, giving the millipede time to escape","It makes the millipede fly","It helps it eat leaves","It makes it grow bigger"],a:0,
+   why:"Your essay: “the poison is sticky, to slow predators, giving the millipede time to escape.”"},
+  {q:"Bright colors on some millipedes mean…",
+   o:["Warning: I am poisonous!","I am a baby.","I am tasty.","I am sleeping."],a:0,
+   why:"A-Z Animals: “bright colors indicating that certain species are poisonous.”"},
+ ]},
+ {n:"e1", title:"Which paragraph?", zh:"句子放哪段", qs:[
+  ["Did you know millipedes have been on Earth for millions of years?",0,"A fun fact hooks the reader → Introduction."],
+  ["They look like dark worms with many legs and a hard exoskeleton split into segments.",0,"Describing the animal → Introduction."],
+  ["Millipedes live in forests and damp, dark places, where they eat decaying plants.",0,"Habitat and food → Introduction."],
+  ["To protect themselves, millipedes roll into a hard ball or ooze toxic chemicals.",0,"This is the FOCUS STATEMENT (2 defenses) → end of the Introduction."],
+  ["The first defense mechanism is to roll into a ball when the millipede feels threatened.",1,"“The first defense mechanism…” starts Body 1."],
+  ["The tough exoskeleton makes it a hard ball that looks like a rock.",1,"Detail about rolling up → Body 1."],
+  ["In this position, predators think it is a rock and ignore it.",1,"How the predator responds → Body 1."],
+  ["Some millipedes ooze poison onto themselves for protection.",2,"Second defense → Body 2."],
+  ["Sometimes the poison is sticky, which slows predators and gives the millipede time to escape.",2,"Detail about poison → Body 2."],
+  ["Poisonous millipedes often have bright warning colors.",2,"Detail about poison → Body 2."],
+  ["In conclusion, millipedes are ancient arthropods with unusual defense mechanisms.",3,"“In conclusion” + main idea said in a new way → Conclusion."],
+  ["Their armored exoskeleton and sticky or smelly poison help them survive.",3,"Restates both defenses → Conclusion."],
+ ].map(([t,a,why]) => ({q:"Which paragraph does this sentence belong in?", quote:t, o:PARAS, a, fixed:true, why}))},
+ {n:"e2", title:"Fix my draft", zh:"改草稿错误", qs:[
+  {q:"Pick the correct sentence.", o:["They have an exoskeleton split into segments.","They have an exoskeleton split into segements."],a:0,why:"segment → seg-ment (no extra e)."},
+  {q:"Pick the correct sentence.", o:["Millipedes live in forests and damp places.","Millipede live in forests and damp places."],a:0,why:"Many millipedes → millipedeS live."},
+  {q:"Pick the correct sentence.", o:["Within their habitat, they eat decaying plants.","Within their habitut, they eat decaying plats."],a:0,why:"habitat, plants."},
+  {q:"Pick the correct sentence.", o:["Predators include ants, birds and rodents.","Predators include ants, birds and rodent."],a:0,why:"A list of kinds of animals → plural: rodents."},
+  {q:"Pick the correct sentence.", o:["Predators think it is a rock and ignore it.","Predators think it is a rock and ingnore it."],a:0,why:"ignore — i-g-n-o-r-e."},
+  {q:"Pick the correct sentence.", o:["This causes the predator to flee.","This causes the predator to flea."],a:0,why:"flee = run away. A flea is a tiny jumping insect!"},
+  {q:"Pick the correct sentence.", o:["These include sticky or smelly poison.","There include sticky or smelly poison."],a:0,why:"These (these things) include… — not There."},
+  {q:"Which is the best FOCUS STATEMENT?", o:["Millipedes have two main defense mechanisms: they may roll into a ball or release poison.","Millipedes are cool.","Millipedes live in forests and eat leaves.","In conclusion, millipedes are ancient."],a:0,why:"A focus statement names the TWO defense mechanisms the essay will explain."},
+  {q:"Which is the best way to START Body Paragraph 2?", o:["Another way millipedes protect themselves is by oozing poison.","Millipedes eat leaves.","In conclusion, millipedes use poison.","Did you know millipedes are old?"],a:0,why:"Use a linking phrase (Another way… / The second defense…) to start a new defense."},
+  {q:"Which is the best CONCLUSION sentence?", o:["Rolling into a hard ball and oozing poison help millipedes survive.","Millipedes have lots of legs.","The first defense mechanism is to roll into a ball.","Did you know millipedes are old?"],a:0,why:"A conclusion restates the main idea (both defenses) in a slightly different way."},
+ ]},
+];
+
+const TABS = [
+ {k:"text", t:"📄 Text", s:"Read first"},
+ {k:"read", t:"📖 Questions", s:"Text → essay plan", sets:READ},
+ {k:"essay", t:"✍️ Essay", s:"Plan & fix", sets:ESSAY},
+];
+let tab = "text", setIdx = 0, S = null;
+
+function renderTabs(){
+  $("tabs").innerHTML = TABS.map(T => `<button class="tab" aria-pressed="${T.k===tab}" data-k="${T.k}">${T.t}<small>${T.s}</small></button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { tab=b.dataset.k; setIdx=0; S=null; speechSynthesis.cancel?.(); home(); });
+}
+const curTab = () => TABS.find(T => T.k===tab);
+const curSet = () => curTab().sets[setIdx];
+const fmt = r => r ? `${r.score}/${r.max}` : "—";
+
+function home(){
+  renderTabs();
+  $("pop").style.display="none";
+  if (tab==="text"){
+    $("openText").style.display="none";
+    $("main").innerHTML = "";
+    $("main").appendChild($("article"));
+    const b = document.createElement("div");
+    b.className="row"; b.innerHTML='<button class="btn wide" id="toQ">I read it → 📖 Questions</button>';
+    $("main").appendChild(b);
+    $("toQ").onclick = () => { tab="read"; setIdx=0; home(); scrollTo(0,0); };
+    return;
+  }
+  $("openText").style.display="";
+  if ($("article").parentNode !== $("reader").firstElementChild) $("reader").firstElementChild.appendChild($("article"));
+  const T = curTab(), set = curSet(), l = log();
+  const n = set.qs ? set.qs.length : set.words.length;
+  const how = tab==="words"
+    ? "Hear the word → think for 5 seconds → see the meaning → be honest: did you know it?"
+    : tab==="read" ? "Each animal = one essay plan: focus statement → evidence → explain → details → own words. Open-book: tap 📄 Read the text any time." : "Use your own millipede essay. Tap 📄 to see your notes.";
+  $("main").innerHTML = `
+   <div class="card">
+     <div class="chips">${T.sets.map((s,i)=>`<button class="chip" aria-pressed="${i===setIdx}" data-i="${i}">${esc(s.title)}<small>${esc(s.zh)} · ${(s.qs||s.words).length}</small></button>`).join("")}</div>
+     <p class="muted">${how}</p>
+     <button class="btn wide" id="go">Start: ${esc(set.title)} (${n})</button>
+   </div>
+   <div class="card"><b>Report card</b> <span class="muted">— first try is what counts</span>
+     <table class="rep"><tr><th></th><th>First try</th><th>Last</th><th>Tries</th></tr>
+     ${TABS.filter(T2 => T2.sets).flatMap(T2 => T2.sets.map(s => { const runs=l.filter(r=>r.set===s.n && !r.redo);
+       return `<tr><td>${T2.t.split(" ")[0]} ${esc(s.title)}</td><td>${fmt(runs[0])}</td><td>${fmt(runs[runs.length-1])}</td><td>${runs.length}</td></tr>`; })).join("")}
+     </table></div>`;
+  $("main").querySelectorAll(".chip").forEach(b => b.onclick = () => { setIdx=+b.dataset.i; home(); });
+  $("go").onclick = () => start();
+}
+
+function start(only){
+  const set = curSet();
+  if (tab==="words"){
+    const ws = set.words.map(w=>({w:w[0],zh:w[1],def:w[2],ex:w[3]}));
+    S = {kind:"words", items: shuffle(only ? ws.filter(w=>only.includes(w.w)) : ws), i:0, miss:[], redo:!!only};
+    showWord();
+  } else {
+    const qs = set.qs.map((q,k)=>({...q,k}));
+    S = {kind:"quiz", items: shuffle(only ? qs.filter(q=>only.includes(q.k)) : qs), i:0, miss:[], redo:!!only};
+    showQ();
+  }
+}
+
+/* quiz */
+function showQ(){
+  const q = S.items[S.i];
+  const order = q.fixed ? q.o.map((_,i)=>i) : shuffle(q.o.map((_,i)=>i));
+  $("main").innerHTML = `<div class="card">
+    <div class="prog"><span>${esc(curSet().title)}${S.redo?" · redo":""}</span><span>${S.i+1} / ${S.items.length}</span></div>
+    <p class="q">${esc(q.q)}</p>
+    ${q.quote?`<div class="quote">${esc(q.quote)}</div>`:""}
+    <div id="opts">${order.map(i=>`<button class="opt" data-i="${i}">${esc(q.o[i])}</button>`).join("")}</div>
+    <div id="fb"></div></div>`;
+  $("opts").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const pick = +b.dataset.i, ok = pick===q.a;
+    $("opts").querySelectorAll(".opt").forEach(x => { x.disabled=true; if(+x.dataset.i===q.a) x.classList.add("right"); });
+    if (!ok){ b.classList.add("wrong"); S.miss.push(q); }
+    $("fb").innerHTML = `<div class="fb ${ok?"ok":"no"}">${ok?"✅ Right!":"❌ Not quite."} ${esc(q.why)}</div>
+      <div class="row"><button class="btn" id="next">${S.i+1<S.items.length?"Next →":"See score"}</button></div>`;
+    $("next").onclick = () => { S.i++; S.i<S.items.length ? showQ() : finish(); };
+  });
+}
+
+/* words self-check */
+let timer = null;
+function showWord(){
+  clearInterval(timer);
+  const w = S.items[S.i];
+  let left = 5;
+  $("main").innerHTML = `<div class="card">
+    <div class="prog"><span>${esc(curSet().title)}${S.redo?" · redo":""}</span><span>${S.i+1} / ${S.items.length}</span></div>
+    <div class="big" id="word">${esc(w.w)}</div>
+    <p class="center muted">🔊 tap the word to hear it again</p>
+    <div id="area"><div class="count" id="cd">${left}</div><p class="center muted">Think: what does it mean? (tap to skip)</p></div></div>`;
+  say(w.w);
+  $("word").onclick = () => say(w.w);
+  const reveal = () => {
+    clearInterval(timer);
+    $("area").onclick = null;
+    $("area").innerHTML = `<div class="zh">${esc(w.zh)}</div><p class="def">${esc(w.def)}</p><p class="ex">“${esc(w.ex)}”</p>
+      <div class="row"><button class="btn" id="yes">✅ I knew it</button><button class="btn ghost" id="no">❌ Didn't know</button></div>`;
+    const nx = knew => { if(!knew) S.miss.push(w); S.i++; S.i<S.items.length ? showWord() : finish(); };
+    $("yes").onclick = () => nx(true); $("no").onclick = () => nx(false);
+  };
+  $("area").onclick = reveal;
+  timer = setInterval(() => { left--; if(left<=0) reveal(); else $("cd").textContent = left; }, 1000);
+}
+document.addEventListener("keydown", e => { if (e.code==="Space" && S && S.kind==="words" && $("cd")){ e.preventDefault(); $("area").click(); } });
+
+function finish(){
+  const set = curSet(), max = S.items.length, score = max - S.miss.length;
+  addLog({set:set.n, score, max, t:Date.now(), redo:S.redo, miss:S.miss.map(m=>m.w||m.quote||m.q)});
+  const pct = Math.round(100*score/max);
+  const label = m => esc(m.w ? `${m.w} — ${m.zh}` : (m.quote || m.q));
+  $("main").innerHTML = `<div class="card center">
+    <div class="score">${score} / ${max}</div>
+    <p>${pct===100?"🌟 Perfect!":pct>=80?"👍 Great work!":"💪 Keep going — redo the missed ones."}${S.redo?" <span class='muted'>(redo)</span>":""}</p></div>
+    ${S.miss.length?`<div class="card"><b>To review</b><ul class="miss">${S.miss.map(m=>`<li>${label(m)}</li>`).join("")}</ul>
+      <button class="btn wide" id="redo">🔁 Redo the ${S.miss.length} missed</button></div>`:""}
+    <div class="row"><button class="btn ghost" id="back">← Back</button></div>`;
+  if ($("redo")) $("redo").onclick = () => start(S.miss.map(m => S.kind==="words" ? m.w : m.k));
+  $("back").onclick = () => { S=null; home(); };
+}
+
+$("openText").onclick = () => { $("reader").style.display="block"; $("reader").scrollTop=0; };
+$("closeText").onclick = () => { $("reader").style.display="none"; $("pop").style.display="none"; };
+/* ---------- tap-a-word glossary in the text ---------- */
+const EXTRA = {
+  
+ arthropod:["节肢动物","an animal with a hard outer shell and jointed legs"], impenetrable:["无法穿透的","impossible to get through"],
+   foul:["恶臭的；很难闻","very bad (smell or taste)"],
+ distinctive:["与众不同的；很显眼的","easy to notice because it is special"], persistent:["坚持不懈的","keeps trying, does not give up"],
+ startled:["受惊吓的","suddenly surprised or frightened"], escape:["逃脱","to get away from danger"], glands:["腺体","body parts that make liquids, like poison or sweat"],
+ tawny:["黄褐色的","light yellow-brown"], penetrate:["穿透；钻进去","to get through or into something"],
+ generations:["世世代代","parents, children, grandchildren… over a long time"], 
+ keen:["敏锐的","very sharp (eyes, nose)"], 
+ incorporate:["吸收进；变成一部分","to take in and make part of something"], myth:["谣传；不真实的说法","a story many people believe that is not true"],
+ exposed:["露在外面的","not covered, can be seen"], 
+  coil:["一圈一圈卷起来","a shape like a spiral or a rolled-up rope"],
+ relies:["依靠","needs something to help it"],  
+  
+ swiftly:["迅速地","quickly"], rudders:["船舵","the part of a boat that steers it"],
+ emerges:["出来；孵出来","comes out"], odds:["可能性","the chance that something will happen"],
+ alert:["警觉的","watching carefully for danger"], slinking:["偷偷摸摸地走","moving quietly so no one sees"],
+ fawns:["幼鹿","baby deer or springbok"],  flock:["鸟群","a group of birds"],
+   
+};
+const FORMS = {predator:["predators","predator"], "defense mechanism":["defense mechanisms","defense mechanism"],
+ survive:["survive","survival"], camouflage:["camouflaged","camouflage"], flee:["fleeing","flee"],
+ arthropod:["arthropods","arthropod"], herd:["herds","herd"], toxin:["toxins","toxin"],
+ evolve:["evolved","evolve"], ingest:["ingest"], steer:["steer"], species:["species"], poison:["poison"], poisonous:["poisonous"],
+ habitat:["habitat"], venom:["venom"], withdraw:["withdraw"], resemble:["resemble"], variety:["variety"], pursue:["pursue"],
+ structure:["structures","structure"], behavior:["behaviors","behavioral","behavior"], threaten:["threatened","threaten"], decay:["decaying","decay"],
+ segment:["segmented","segments","segment"], armor:["armored","armor"], defend:["defend"], escape:["escape"]};
+/* Main words = every Spelling list of this unit (Oct 30, Nov 13, Nov 20, Nov 27), same meanings as the Spelling page. */
+const SPELL = [["suddenly", "突然", "quickly, when you don't expect it", "Oct 30"],
+ ["photograph", "照片", "a picture taken with a camera", "Oct 30"],
+ ["pattern", "图案；花纹", "shapes or colors that repeat — like stripes", "Oct 30"],
+ ["lizard", "蜥蜴", "a small reptile with four legs and a long tail", "Oct 30"],
+ ["migrate", "迁徙", "to move far away when the season changes", "Oct 30"],
+ ["enable", "使能够", "to make something possible", "Oct 30"],
+ ["habitat", "栖息地", "the natural home of an animal or plant", "Oct 30, Nov 13"],
+ ["predator", "捕食者", "an animal that hunts other animals for food", "Oct 30"],
+ ["prey", "猎物", "an animal that gets hunted and eaten", "Oct 30"],
+ ["camouflage", "伪装；保护色", "colors or shapes that help an animal hide", "Oct 30, Nov 13, Nov 20, Nov 27"],
+ ["invisible", "看不见的；隐形的", "can't be seen", "Oct 30"],
+ ["toxin", "毒素", "a poison made by a living thing", "Oct 30"],
+ ["toxic", "有毒的", "poisonous — it can harm you", "Oct 30, Nov 13"],
+ ["poison", "毒药；毒物", "something that hurts you if you touch or eat it", "Oct 30"],
+ ["poisonous", "有毒的（吃或碰会中毒）", "has poison in it — don't eat or touch!", "Oct 30, Nov 13"],
+ ["venom", "（动物咬或蜇注入的）毒液", "poison an animal injects with a bite or sting", "Oct 30"],
+ ["venomous", "有毒液的（会咬人、蜇人）", "can bite or sting you with venom", "Oct 30, Nov 13"],
+ ["inject", "注射；注入", "to put a liquid into a body, like with a needle or fang", "Oct 30"],
+ ["survive", "生存；活下来", "to stay alive", "Oct 30, Nov 13, Nov 20, Nov 27"],
+ ["instinct", "本能", "something an animal knows to do without learning it", "Oct 30, Nov 13"],
+ ["herd", "（动物）群", "a big group of animals that live together", "Oct 30"],
+ ["gazelle", "瞪羚", "a fast, light, deer-like animal in Africa", "Oct 30"],
+ ["graze", "吃草", "to eat grass slowly in a field", "Oct 30"],
+ ["quiver", "颤抖", "to shake a little, like when scared or cold", "Oct 30"],
+ ["solitary", "独居的；单独的", "living or being alone", "Oct 30"],
+ ["colony", "群体；群落", "a big group of the same animal living together, like ants", "Oct 30"],
+ ["allergic", "过敏的", "your body reacts badly to something, like itching or sneezing", "Oct 30"],
+ ["defend", "保卫；防御", "to protect from an attack", "Oct 30, Nov 13, Nov 20, Nov 27"],
+ ["defense mechanism", "防御机制", "a way an animal protects itself — spines, ink, playing dead", "Oct 30, Nov 13, Nov 20, Nov 27"],
+ ["burrow", "（动物的）洞穴；挖洞", "a hole in the ground an animal digs to live in", "Nov 13"],
+ ["pursue", "追赶；追捕", "to follow or chase", "Nov 13, Nov 20"],
+ ["flee", "逃跑", "to run away from danger", "Nov 13, Nov 20, Nov 27"],
+ ["armor", "盔甲；护甲", "a hard cover that protects the body", "Nov 13, Nov 20, Nov 27"],
+ ["resemble", "像；与……相似", "to look like something else", "Nov 13"],
+ ["paralyzed", "瘫痪的；动不了的", "not able to move", "Nov 13, Nov 20"],
+ ["species", "物种", "one kind of animal or plant", "Nov 13, Nov 20"],
+ ["reveal", "揭示；露出", "to show something that was hidden", "Nov 13"],
+ ["alter", "改变", "to change", "Nov 13"],
+ ["extreme", "极端的；极度的", "much more than normal — very, very", "Nov 13"],
+ ["vibrate", "振动；颤动", "to shake quickly back and forth", "Nov 13"],
+ ["vibration", "振动", "a quick shaking movement", "Nov 13"],
+ ["ooze", "（浓稠液体）慢慢渗出", "when a thick liquid comes out slowly", "Nov 13"],
+ ["wedge", "把……塞进；楔入", "to push into a narrow space", "Nov 13"],
+ ["crevice", "（岩石的）裂缝", "a narrow crack in a rock or wall", "Nov 13"],
+ ["tactic", "策略；手段", "a way of doing something to win", "Nov 13, Nov 27"],
+ ["strategy", "战略；计划", "a plan to reach a goal", "Nov 13, Nov 20"],
+ ["variety", "多样；各种各样", "many different kinds of something", "Nov 13, Nov 20"],
+ ["hinge", "铰链；合页", "a joint that lets something swing or bend, like a door", "Nov 20"],
+ ["mimicry", "拟态；模仿", "copying how another animal looks or acts", "Nov 20"],
+ ["constrict", "收紧；缠紧", "to squeeze tightly", "Nov 20"],
+ ["suffocate", "窒息", "to not be able to breathe", "Nov 20"],
+ ["withdraw", "退出；缩回；取出", "to leave, or to take out", "Nov 20"],
+ ["physical", "身体的；物质的", "about the body, or something you can touch", "Nov 20, Nov 27"],
+ ["behavior", "行为；举止", "things you do, or how you act", "Nov 20, Nov 27"],
+ ["external", "外部的", "outside", "Nov 20, Nov 27"],
+ ["internal", "内部的", "inside", "Nov 20, Nov 27"],
+ ["structure", "结构；构造", "something built from parts, or how it is put together", "Nov 20, Nov 27"],
+ ["exoskeleton", "外骨骼", "hard \"bones\" on the outside of an animal's body", "Nov 20, Nov 27"],
+ ["evolve", "进化；逐渐发展", "to change or develop over time", "Nov 20"],
+ ["steer", "驾驶；操纵方向", "to control the movement or direction", "Nov 20"],
+ ["threaten", "威胁", "to say or show you might hurt someone", "Nov 20, Nov 27"],
+ ["ingest", "摄入；吞下", "to eat or swallow", "Nov 20"],
+ ["discourage", "阻止；使泄气", "to try to stop someone from doing something", "Nov 20, Nov 27"],
+ ["distance", "距离", "how far apart two things are", "Nov 20"],
+ ["research", "研究；调查", "to study something carefully to find out facts", "Nov 27"],
+ ["reliable", "可靠的；可信赖的", "you can trust it or count on it", "Nov 27"],
+ ["evade", "逃避；躲开", "to escape or get away from", "Nov 27"],
+ ["dodge", "闪躲；躲避", "to move quickly to avoid something", "Nov 27"],
+ ["invertebrate", "无脊椎动物", "an animal with no spine (backbone)", "Nov 27"],
+ ["carnivore", "食肉动物", "an animal that eats only meat", "Nov 27"],
+ ["herbivore", "食草动物", "an animal that eats only plants", "Nov 27"],
+ ["omnivore", "杂食动物", "an animal that eats both meat and plants", "Nov 27"],
+ ["segment", "部分；（身体的）节", "one piece or part of something", "Nov 27"],
+ ["decay", "腐烂；腐朽", "to rot and slowly break down", "Nov 27"],
+ ["ancient", "古代的；非常古老的", "very, very old", "Nov 27"],
+ ["inflate", "充气；鼓起", "to fill with air and get bigger", "Nov 27"]];
+/* More helper words, so Kai can tap almost anything he doesn't know. */
+Object.assign(EXTRA, {
+ path:["小路","a narrow way to walk on"], "face-to-face":["面对面","right in front of each other"],
+ leap:["跳跃","to jump high or far"], "curl up":["蜷起来","to roll your body into a round shape"],
+ perhaps:["也许","maybe"], prefer:["更喜欢","to like one thing more than another"],
+ ability:["能力","being able to do something"], developed:["形成；发展出","grew or made over time"],
+ allow:["使能够；允许","to let something happen"], exterior:["外表；外部","the outside part"],
+ knights:["骑士","soldiers long ago who wore armor"], battle:["战斗","a big fight"], enemies:["敌人","people or animals that fight against you"],
+ protect:["保护","to keep safe from harm"], similar:["相似的","almost the same"], wormlike:["像虫子一样的","long and thin like a worm"],
+ tight:["紧的","pressed closely together"], tough:["坚硬的；结实的","hard to break"], likely:["很可能","probably will happen"],
+ odd:["奇怪的","strange, unusual"], flops:["扑通倒下","drops down suddenly and heavily"], stretches:["伸展","makes itself longer"],
+ flat:["平的","smooth and level, lying down"], blend:["融入；混在一起","to mix in so it is hard to see"], soil:["土壤","dirt, the ground"],
+ actually:["实际上","really, in fact"], brush:["灌木丛","low bushes and plants"], background:["背景","what is behind something"],
+ difficult:["困难的","hard to do"], "in addition to":["除了……之外还有","as well as, plus"], produces:["产生；制造","makes"],
+ fluid:["液体","a liquid, something that flows like water"], "hydrogen cyanide":["氰化氢（一种剧毒物质）","a very strong poison"],
+ warning:["警告","a sign that says there is danger"], spots:["斑点","small round marks"],
+ similarly:["同样地","in the same way"], bands:["条纹；带子","stripes of color around something"], creature:["生物；动物","an animal"],
+ milkweed:["马利筋（一种植物）","a plant with poisonous milky juice"], bitter:["苦的","a strong bad taste, like medicine"],
+ transforms:["变成","changes into something different"], mistake:["错误","something done wrong"],
+ coloration:["颜色；体色","the colors on an animal's body"], toxicity:["毒性","how poisonous something is"],
+ special:["特别的","different and important"], "line of defense":["防线","a way to stay safe; a backup plan"],
+ gap:["缝隙","a small open space"], inserts:["插入；伸进","puts something into a hole or gap"], paw:["爪子（脚掌）","an animal's foot"],
+ snout:["（动物的）口鼻部","an animal's long nose and mouth"], snaps:["猛地合上","closes quickly with a click"], shut:["关上","closed"],
+ attacker:["攻击者","the one that attacks"], injured:["受伤的","hurt"], elsewhere:["别的地方","in another place"],
+ effective:["有效的","works well"], highway:["高速公路","a big fast road"], speediest:["最快的","the fastest"],
+ primary:["主要的","main, most important"], avoid:["避开","to stay away from"], powerful:["强壮有力的","very strong"],
+ "cover great distances":["跑很远的路","travel a very long way"], effort:["力气；努力","hard work, energy"], wings:["翅膀","the parts a bird uses to fly"],
+ tendency:["倾向；习惯","something that usually happens"], benefits:["好处","good things you get"], missed:["没注意到","not seen or noticed"],
+ "in motion":["动起来","moving"], confuse:["使困惑","to mix someone up"], vision:["视力","how well you see"],
+ approaches:["靠近","comes closer"], "raise their young":["养育幼崽","take care of their babies"], dominant:["占主导地位的；带头的","the strongest, the leader"],
+ responsibility:["责任","a job you must do"], hatching:["孵化","when a baby comes out of an egg"], community:["共同的；社区","shared by a group"],
+ nest:["巢","a home birds make for eggs"], advantage:["优势；好处","something that helps you"], constantly:["不断地","all the time"],
+ increase:["增加","to make bigger or more"], chances:["机会；可能性","how likely something is"], period:["一段时间","a length of time"],
+ imagine:["想象","to make a picture in your mind"], moist:["潮湿的","a little wet"], damp:["潮湿的","a little wet"],
+ basements:["地下室","rooms under a house"], species:["物种","one kind of animal"],
+});
+Object.assign(FORMS, {"curl up":["curls up","curl up"], protect:["protects","protect"], blend:["blend"], enemies:["enemies"],
+ knights:["knights","knight's","knight"], spots:["spots"], wings:["wings"], vision:["vision"], nest:["nest"], chances:["chances"],
+ increase:["increase"], period:["period"]});
+const GL = {};
+SPELL.forEach(([w,zh,def,wk]) => GL[w]={w,zh,def,wk,main:true});
+Object.entries(EXTRA).forEach(([w,[zh,def]]) => GL[w] = GL[w] || {w,zh,def});
+const formMap = {};
+Object.keys(GL).forEach(w => (FORMS[w]||[w]).forEach(f => formMap[f.toLowerCase()] = w));
+(function gloss(){
+  const forms = Object.keys(formMap).sort((a,b)=>b.length-a.length).map(f=>f.replace(/ /g,"\\s+"));
+  const re = new RegExp("\\b(" + forms.join("|") + ")\\b","gi");
+  const seen = new Set();
+  document.querySelectorAll("#article p").forEach(p => {
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); const nodes=[];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      if (!re.test(n.nodeValue)) return; re.lastIndex = 0;
+      const span = document.createElement("span");
+      span.innerHTML = esc(n.nodeValue).replace(re, m => {
+        const key = formMap[m.toLowerCase().replace(/\s+/g," ")];
+        return `<span class="${GL[key].main?"w":"w2"}" data-k="${esc(key)}">${m}</span>`;
+      });
+      n.replaceWith(...span.childNodes);
+    });
+  });
+  $("article").addEventListener("click", e => {
+    const t = e.target.closest("[data-k]"); if (!t) return;
+    const g = GL[t.dataset.k];
+    $("pop").innerHTML = `<button class="px" id="px">✕</button><div class="pw">${esc(g.w)} <span style="cursor:pointer" id="ps">🔊</span></div><div class="pz">${esc(g.zh)}</div><div>${esc(g.def)}</div>${g.wk?`<div class="muted">🔤 Spelling: ${esc(g.wk)}</div>`:""}`;
+    $("pop").style.display="block"; say(g.w);
+    $("px").onclick = () => $("pop").style.display="none";
+    $("ps").onclick = () => say(g.w);
+  });
+})();
+home();
+</script>
+</body>
+</html>
