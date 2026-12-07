@@ -76,13 +76,30 @@
   #pop .px{float:right;appearance:none;border:none;background:transparent;color:var(--muted);font-size:22px;cursor:pointer}
   .azl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   .azl a{color:var(--accent);font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px}
+  .tabs{grid-template-columns:repeat(4,1fr)}
+  .tab{font-size:15px}
+  #essay p{line-height:1.9;margin:0 0 14px}
+  .mk{cursor:pointer;border-radius:4px;padding:1px 2px}
+  .mk.s{background:rgba(74,120,220,.16);border-bottom:2.5px solid #4a78dc}
+  .mk.c{background:rgba(201,160,0,.20);border-bottom:2.5px solid #c9a000}
+  .mk.g{text-decoration:underline wavy var(--bad);text-decoration-thickness:1.5px;text-underline-offset:4px}
+  .mk.ok{background:color-mix(in srgb,var(--good) 18%,transparent);border-bottom:2.5px solid var(--good)}
+  .mk.seen{opacity:.55}
+  .ins{display:inline-block;cursor:pointer;font-size:13px;font-weight:700;color:#8a5ad8;border:1.5px dashed #8a5ad8;border-radius:99px;padding:0 8px;margin:0 2px;line-height:1.6}
+  .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 0 12px}
+  .pn{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+  ol.big3{padding-left:22px;margin:8px 0} ol.big3 li{margin-bottom:6px}
+  .lvl{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+  .lvl > b{font-size:30px}
+  .mk.e{background:rgba(138,90,216,.14);border-bottom:2.5px dashed #8a5ad8}
+  .plan td{vertical-align:top}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="homelink" href="../">← Kai's Practice</a>
   <h1>🐛 Animal Defenses</h1>
-  <p class="sub">English · Module: Animal Defense Mechanisms · Millipede essay</p>
+  <p class="sub">English · Module: Animal Defense Mechanisms · Millipede &amp; opossum essays</p>
   <div class="tabs" id="tabs"></div>
   <div id="main"></div>
 </div>
@@ -408,11 +425,158 @@ const ESSAY = [
  ]},
 ];
 
+/* ---------- 📝 Feedback on Kai's opossum essay (draft 1, 7 Dec 2026) ---------- */
+const FB_TYPES = {
+ s:{icon:"🧱", name:"Wrong paragraph", zh:"放错段落"},
+ e:{icon:"💡", name:"Explain WHY", zh:"要解释为什么"},
+ c:{icon:"📋", name:"Use your own words", zh:"用自己的话"},
+ g:{icon:"✏️", name:"Spelling & grammar", zh:"拼写和语法"},
+ ok:{icon:"✅", name:"Well done", zh:"写得好"},
+};
+// Kai's draft exactly as he wrote it. Strings = plain text; [text, id] = a marked part; ["+", id] = something missing.
+const FB_ESSAY = [
+ ["Introduction", [
+  ["Did you know opossum sizes range frommouse-sized species (10g) to the largest opossum (up to 6kg)?","hook"], " ",
+  ["large, markings are common but not universal.","copy"], " ",
+  ["They live Rainforest, forest, Deciduous. Forest, coniferous forest, woodlan, grassland.","live"], " ",
+  ["They eat fruit,grass, birds, insects.","eat"], " ",
+  ["They predators dog,cat, red fox coyote","pred"], " ",
+  ["they have two defense machism.","focus"] ]],
+ ["Body 1", [
+  ["Opossums show their teeth to predators to scare them.","topic1"], " ",
+  ["They will sleep on the ground like  they died. They sleep on the ground  like they died.","dead1"], " ",
+  ["+","why1"] ]],
+ ["Body 2", [
+  ["They open they mouth they stick out the tongue, sleep on the ground.","tongue"], " ",
+  ["The pre will run away, predator think it died.","why2"], " ",
+  ["They show they teeth to the predators. Life it bottom up, show predator they's 50 teeth, they face to predator, predator will scard this and run away.","teeth2"], " ",
+  ["The opossum is a intrsesting creature.","inter"] ]],
+ ["Conclusion", [
+  ["It's evolved two unique and interesting defense mechanism.","evolved"], " ",
+  ["Theses are not true died and put bad smell8 thing in to the air.","smell"], " ",
+  ["It use different way to defend other predator.","last"] ]],
+];
+const FB_NOTES = {
+ hook:{k:"c", en:"A question hook is a great start! But this one is copied from the website, and \"frommouse\" needs a space.", zh:"用问题开头很好！但这句是从网站抄的，frommouse 中间少了空格。", fix:"Did you know that opossums can be as small as a mouse or as big as a cat?"},
+ copy:{k:"c", en:"This is half a sentence copied from the website. What does it mean? If you can't say it simply, leave it out.", zh:"这是网站上抄来的半句话。你能用自己的话说出它的意思吗？说不出就删掉。", fix:"Most opossums have grey fur, a white face and a long tail with no hair."},
+ live:{k:"g", en:"Missing word: live IN. A full stop in the middle of the list. Only names get capital letters. woodlan → woodland.", zh:"少了 in；列表中间多了句号；普通名词不用大写；woodland 拼错。", fix:"They live in rainforests, deciduous forests, coniferous forests, woodlands and grasslands."},
+ eat:{k:"g", en:"Put a space after each comma, and use \"and\" before the last thing in a list.", zh:"逗号后面要空格；列表最后一项前加 and。", fix:"They eat fruit, grass, birds and insects."},
+ pred:{k:"g", en:"No verb! They → Their. Many animals → dogs, cats (add -s).", zh:"这句没有动词！They 要改成 Their；动物要用复数 -s。", fix:"Their predators are dogs, cats, red foxes and coyotes."},
+ focus:{k:"s", en:"This is your focus statement — the most important sentence! Start a new sentence, spell mechanisms, and NAME the two defenses.", zh:"这是中心句，最重要！要另起一句，拼对 mechanisms，并说出是哪两种防御。", fix:"Opossums have two main defense mechanisms: they show their teeth, and they play dead."},
+ topic1:{k:"ok", en:"Great topic sentence! It tells us what this paragraph is about: showing teeth.", zh:"很好的段落主题句！读者马上知道这段讲\"露牙齿\"。", fix:""},
+ dead1:{k:"s", en:"This paragraph is about TEETH, but this is about playing dead → move it to Body 2. You also wrote it twice. Say \"play dead\" or \"like they are dead\", not \"sleep like they died\".", zh:"这段讲牙齿，这句讲装死，要挪到下一段。而且同一句写了两遍。\"装死\"英文是 play dead / like they are dead。", fix:"(Move to Body 2) When that doesn't work, opossums play dead."},
+ why1:{k:"e", en:"End the paragraph by explaining WHY showing teeth works.", zh:"段尾加一句：为什么露牙齿有用？", fix:"When a predator sees 50 sharp teeth, it gets scared and leaves the opossum alone."},
+ tongue:{k:"g", en:"Great details! But: they mouth → THEIR mouth, the tongue → their tongue. It's 3 sentences squeezed into 1. Use \"lie\" (躺), not \"sleep\".", zh:"细节很好！但 they mouth 要改 their mouth；三件事挤在一句里；躺是 lie 不是 sleep。", fix:"The second defense is playing dead. Opossums lie on the ground, open their mouth and stick out their tongue."},
+ why2:{k:"e", en:"Good — you tried to explain! Put it in the right order (first the predator thinks it's dead, THEN it leaves) and say WHY. pre → predator.", zh:"你在解释，很好！顺序要对：先以为它死了，再走开。并说出原因。pre 要写完整 predator。", fix:"The predator thinks the opossum is dead. Most predators don't want to eat a dead animal, so it walks away."},
+ teeth2:{k:"s", en:"This is about TEETH → it belongs in Body 1, not here. Also: they teeth → their teeth, they's → its, scard → scared. \"Life it bottom up\" is not clear — did you mean \"lift its lips up\"?", zh:"这句讲牙齿，应该放到 Body 1。they teeth→their teeth，they's→its，scard→scared。Life it bottom up 看不懂，是不是想说 lift its lips up？", fix:"(Move to Body 1) They face the predator, pull back their lips and show all 50 teeth. The predator gets scared and runs away."},
+ inter:{k:"s", en:"This sounds like an ending → move it to the Conclusion. a → AN interesting (before a, e, i, o, u). intrsesting → interesting.", zh:"这句像结尾，挪到结论段。元音前用 an；interesting 拼错。", fix:"(Move to Conclusion) The opossum is an interesting creature."},
+ evolved:{k:"ok", en:"Good conclusion start! Two small fixes: say \"Opossums have\" and mechanism → mechanismS (there are two).", zh:"结尾开头不错！改两处：用 Opossums have；两个要加 s。", fix:"Opossums have evolved two unique and interesting defense mechanisms."},
+ smell:{k:"s", en:"The bad smell is a NEW detail — new details go in a body paragraph (Body 2: playing dead), not the conclusion. \"not true died\" → \"not really dead\". smell8 → smell.", zh:"臭味是新内容，要放进 Body 2（装死那段），结论里不加新内容。not true died → not really dead。", fix:"(Move to Body 2) They even give off a bad smell, so they seem really dead — but they are not really dead!"},
+ last:{k:"e", en:"Restate BOTH defenses in your last sentence, like the millipede model. It use → It uses / Opossums use.", zh:"最后一句要把两个防御再说一遍（像千足虫范文那样）。It use → It uses。", fix:"By showing their sharp teeth and playing dead, opossums escape their predators and survive!"},
+};
+function fbHTML(){
+  const seen = fbSeen();
+  const essay = FB_ESSAY.map(([name, parts]) => `<p><span class="pn">${name}</span>${parts.map(x => {
+    if (typeof x === "string") return esc(x);
+    const [t,id] = x, n = FB_NOTES[id];
+    if (t === "+") return `<span class="ins${seen.includes(id)?" seen":""}" data-id="${id}">➕ ${FB_TYPES[n.k].icon} why?</span>`;
+    return `<span class="mk ${n.k}${seen.includes(id)?" seen":""}" data-id="${id}">${esc(t)}</span>`;
+  }).join("")}</p>`).join("");
+  const nMarks = Object.keys(FB_NOTES).length;
+  return `<div class="card">
+    <span class="tag">Opossum essay · draft 1 · 7 Dec</span>
+    <div class="lvl"><b>2 / 4</b><span>Now: <b style="font-size:inherit">getting there</b> 💪<br><span class="muted">Fix the 3 big things → <b>3 / 4</b></span></span></div>
+    <b>⭐ What you did well</b>
+    <ul class="miss">
+      <li>You used the millipede model: a question hook → looks, home, food, predators → two defenses.</li>
+      <li>Great real details: 50 teeth, sticking out the tongue, the bad smell.</li>
+      <li>You tried to explain what the predator thinks. 👍</li>
+    </ul>
+    <b>🎯 3 big things to fix</b>
+    <ol class="big3">
+      <li><b>One defense per paragraph.</b> Body 1 = show teeth only. Body 2 = play dead only (+ the bad smell). <span class="muted">一段只讲一种防御。</span></li>
+      <li><b>Explain WHY it works</b> at the end of each body paragraph. <span class="muted">每段最后说明为什么有用。</span></li>
+      <li><b>Your own words + full sentences.</b> Don't copy from the website; every sentence needs a verb. <span class="muted">不抄网站，每句要有动词。</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <b>📝 Your essay — tap each colored part</b> <span class="muted" id="fbCount">(${seen.filter(i=>FB_NOTES[i]).length}/${nMarks} checked)</span>
+    <div class="key">${["s","e","c","g","ok"].map(k=>`<span>${FB_TYPES[k].icon} <span class="mk ${k}" style="cursor:default">${FB_TYPES[k].name}</span></span>`).join("")}</div>
+    <p class="muted" style="margin-top:0">First read what's wrong and try to fix it out loud. Then tap 👀 to see one good way.</p>
+    <div id="essay">${essay}</div>
+  </div>
+  <div class="card">
+    <b>🗺️ Plan for draft 2</b>
+    <table class="rep plan">
+      <tr><td><b>Intro</b></td><td>Hook (own words) → looks → home → food → predators → <b>focus statement: show teeth + play dead</b></td></tr>
+      <tr><td><b>Body 1</b></td><td>🦷 Show teeth: what they do (face the predator, open mouth, 50 teeth) → <b>why it works</b></td></tr>
+      <tr><td><b>Body 2</b></td><td>💤 Play dead: lie down, tongue out, bad smell → <b>why it works</b></td></tr>
+      <tr><td><b>End</b></td><td>Interesting creature → say <b>both</b> defenses again → survive!</td></tr>
+    </table>
+  </div>`;
+}
+function fbSeen(){ try{ return JSON.parse(localStorage.getItem(STORE+"-fbseen")) || []; }catch(e){ return []; } }
+function bindFb(){
+  $("essay").querySelectorAll("[data-id]").forEach(el => el.onclick = () => {
+    const id = el.dataset.id, n = FB_NOTES[id], T = FB_TYPES[n.k];
+    $("pop").innerHTML = `<button class="px" id="px">✕</button>
+      <span class="tag">${T.icon} ${T.name} · ${T.zh}</span>
+      ${n.k==="ok" ? "" : `<div class="quote" style="font-style:normal">${esc(el.textContent.replace(/^➕.*$/,"(something is missing here)"))}</div>`}
+      <div>${esc(n.en)}</div><div class="muted" style="margin:4px 0 8px">${esc(n.zh)}</div>
+      ${n.fix ? `<div id="fixBox"><button class="btn wide" id="showFix">👀 Show a better way</button></div>` : ""}`;
+    $("pop").style.display = "block";
+    $("px").onclick = () => $("pop").style.display = "none";
+    if (n.fix) $("showFix").onclick = () => {
+      $("fixBox").innerHTML = `<div class="fb ok">✍️ ${esc(n.fix)} <span style="cursor:pointer" id="sayFix">🔊</span></div>`;
+      $("sayFix").onclick = () => say(n.fix.replace(/^\(.*?\)\s*/,""));
+    };
+    const seen = fbSeen(); if (!seen.includes(id)){ seen.push(id); try{ localStorage.setItem(STORE+"-fbseen", JSON.stringify(seen)); }catch(e){} }
+    el.classList.add("seen");
+    $("fbCount").textContent = `(${fbSeen().filter(i=>FB_NOTES[i]).length}/${Object.keys(FB_NOTES).length} checked)`;
+  });
+}
+const PARAS2 = ["Introduction","Body 1: show teeth","Body 2: play dead","Conclusion"];
+const FB = [
+ {n:"f1", title:"Sort my sentences", zh:"句子放哪段", qs:[
+  ["Did you know that opossums can be as small as a mouse or as big as a cat?",0,"A question hook starts the essay → Introduction."],
+  ["Their predators are dogs, cats, red foxes and coyotes.",0,"Facts about the animal (looks, home, food, predators) → Introduction."],
+  ["Opossums have two main defense mechanisms: they show their teeth, and they play dead.",0,"The focus statement names both defenses → end of the Introduction."],
+  ["Opossums show their teeth to predators to scare them.",1,"Topic sentence about TEETH → Body 1."],
+  ["They face the predator and show all 50 teeth.",1,"A detail about TEETH → Body 1 (in draft 1 you put it in the wrong paragraph!)."],
+  ["When a predator sees 50 sharp teeth, it gets scared and leaves.",1,"Explains WHY showing teeth works → end of Body 1."],
+  ["When that doesn't work, opossums play dead.",2,"Topic sentence about PLAYING DEAD → Body 2 (in draft 1 it was in Body 1)."],
+  ["They lie on the ground and stick out their tongue.",2,"A detail about PLAYING DEAD → Body 2."],
+  ["They even give off a bad smell.",2,"The smell is part of playing dead — a new detail goes in a body paragraph, not the conclusion."],
+  ["Most predators don't want to eat a dead animal, so they walk away.",2,"Explains WHY playing dead works → end of Body 2."],
+  ["The opossum is an interesting creature.",3,"Sounds like an ending → Conclusion."],
+  ["By showing their sharp teeth and playing dead, opossums escape their predators.",3,"Restates BOTH defenses → Conclusion."],
+ ].map(([t,a,why]) => ({q:"Which paragraph does this sentence belong in?", quote:t, o:PARAS2, a, fixed:true, why}))},
+ {n:"f2", title:"Fix my sentences", zh:"改我的句子", qs:[
+  {q:"Pick the correct sentence.", o:["They live in forests and grasslands.","They live forests and grasslands."],a:0,why:"live IN a place."},
+  {q:"Pick the correct sentence.", o:["Their predators are dogs and coyotes.","They predators dog and coyote."],a:0,why:"Their (他们的) + a verb (are) + plural dogS."},
+  {q:"Pick the correct sentence.", o:["They have two defense mechanisms.","They have two defense machism."],a:0,why:"mech-a-nism, and two → mechanismS."},
+  {q:"Pick the correct sentence.", o:["They open their mouth and stick out their tongue.","They open they mouth they stick out the tongue."],a:0,why:"they = 他们; their = 他们的. And join two actions with \"and\"."},
+  {q:"Pick the correct sentence.", o:["They lie on the ground like they are dead.","They sleep on the ground like they died."],a:0,why:"lie = 躺. \"like they are dead\" = 好像死了."},
+  {q:"Pick the correct sentence.", o:["They show all 50 of their teeth.","They show they's 50 teeth."],a:0,why:"their teeth — not they's."},
+  {q:"Pick the correct sentence.", o:["The predator gets scared and runs away.","The predator will scard and run away."],a:0,why:"scared = s-c-a-r-e-d."},
+  {q:"Pick the correct sentence.", o:["The opossum is an interesting creature.","The opossum is a intrsesting creature."],a:0,why:"AN before a vowel sound; in-ter-est-ing."},
+  {q:"Pick the correct sentence.", o:["They are not really dead.","They are not true died."],a:0,why:"not really dead = 不是真的死了."},
+  {q:"Pick the correct sentence.", o:["Opossums use different ways to escape predators.","It use different way to defend other predator."],a:0,why:"Opossums use… ways (plural) … predators."},
+ ]},
+ {n:"f3", title:"Add the WHY", zh:"解释为什么", qs:[
+  {q:"Which sentence explains WHY showing teeth works?", o:["When a predator sees 50 sharp teeth, it gets scared and leaves.","Opossums have 50 teeth.","Opossums show their teeth.","Opossums eat insects."],a:0,why:"A WHY sentence says what happens to the PREDATOR and why it stops attacking."},
+  {q:"Which sentence explains WHY playing dead works?", o:["Most predators don't want to eat a dead animal, so they walk away.","Opossums lie on the ground.","Opossums stick out their tongue.","Opossums live in forests."],a:0,why:"The predator thinks it's dead and doesn't want a dead meal → it leaves."},
+  {q:"Why does the bad smell help when an opossum plays dead?", o:["It makes the opossum seem really dead, like rotten meat.","It makes the opossum run faster.","It helps the opossum find food.","It makes the opossum look bigger."],a:0,why:"A dead animal smells bad, so the smell makes the trick more real."},
+  {q:"Which is the best last sentence for the essay?", o:["By showing their sharp teeth and playing dead, opossums escape their predators.","It use different way to defend other predator.","Opossums eat fruit and insects.","The first defense is showing teeth."],a:0,why:"A strong conclusion restates BOTH defenses."},
+ ]},
+];
+
 const AZ = {arm:"armadillo", spr:"springbok", ost:"ostrich", mon:"monarch-butterfly", mfacts:"millipede"};
 const TABS = [
  {k:"text", t:"📄 Text", s:"Read first"},
  {k:"read", t:"📖 Questions", s:"Text → essay plan", sets:READ},
  {k:"essay", t:"✍️ Essay", s:"Plan & fix", sets:ESSAY},
+ {k:"fb", t:"📝 Feedback", s:"Opossum essay", sets:FB},
 ];
 let tab = "text", setIdx = 0, S = null;
 
@@ -443,8 +607,9 @@ function home(){
   const n = set.qs ? set.qs.length : set.words.length;
   const how = tab==="words"
     ? "Hear the word → think for 5 seconds → see the meaning → be honest: did you know it?"
+    : tab==="fb" ? "After reading the feedback above, practise here: sort your sentences, fix your sentences, add the WHY."
     : tab==="read" ? "Each animal = one essay plan: focus statement → evidence → explain → details → own words. Open-book: tap 📄 Read the text any time." : "Use your own millipede essay. Tap 📄 to see your notes.";
-  $("main").innerHTML = `
+  $("main").innerHTML = (tab==="fb" ? fbHTML() : "") + `
    <div class="card">
      <div class="chips">${T.sets.map((s,i)=>`<button class="chip" aria-pressed="${i===setIdx}" data-i="${i}">${esc(s.title)}<small>${esc(s.zh)} · ${(s.qs||s.words).length}</small></button>`).join("")}</div>
      <p class="muted">${how}</p>
@@ -458,6 +623,7 @@ function home(){
      </table></div>`;
   $("main").querySelectorAll(".chip").forEach(b => b.onclick = () => { setIdx=+b.dataset.i; home(); });
   $("go").onclick = () => start();
+  if (tab==="fb") bindFb();
 }
 
 function start(only){
