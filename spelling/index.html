@@ -809,11 +809,69 @@ const WEEKS = [
       { t:"科学与时间 Science & time",  ws:["research","reliable","ancient","decay","inflate","behavior","tactic"] },
     ],
   },
+
+  /* Week 15 sheet (glue spelling test, workbook p.62) — warning colours,
+     reacting, and the animal words carried over from Weeks 12–13. Pairs
+     ("respond / response", "react / reaction") are tested as separate words,
+     as in Week 10. Kai's own meanings were close on most; fixed here:
+     invertebrate (he wrote "without a skeleton" — it's no backbone),
+     threaten (left unfinished), omnivore ("all eat"). No Week 14 sheet was
+     sent. Test date assumed Fri Dec 11. */
+  {
+    week: "Dec 11",
+    date: "2026-12-11",
+    words: [
+      { w:"bright",       m:"glowing, or with strong, vivid colors — a warning sign on some animals" },
+      { w:"warning",      m:"something that tells you about possible danger", c:"warn·ing" },
+      { w:"respond",      m:"to answer or react to something",               c:"re·spond" },
+      { w:"response",     m:"an answer or reaction to something",            c:"re·sponse" },
+      { w:"react",        m:"to say, do or feel something because of what happened", c:"re·act" },
+      { w:"reaction",     m:"what you say, do or feel because of something", c:"re·ac·tion" },
+      { w:"lethal",       m:"deadly — able to kill",                         c:"le·thal" },
+      { w:"spines",       m:"sharp spikes on an animal's body, like a porcupine's" },
+      { w:"elaboration",  m:"saying more about something to explain it",    c:"e·lab·o·ra·tion" },
+      { w:"imagery",      m:"words that help you see a picture in your mind", c:"im·age·ry" },
+      { w:"carnivore",    m:"an animal that eats only meat",                 c:"car·ni·vore" },
+      { w:"herbivore",    m:"an animal that eats only plants",               c:"her·bi·vore" },
+      { w:"omnivore",     m:"an animal that eats both meat and plants",      c:"om·ni·vore" },
+      { w:"species",      m:"one kind of animal or plant",                   c:"spe·cies" },
+      { w:"research",     m:"to study something carefully to find out facts", c:"re·search" },
+      { w:"reliable",     m:"you can trust it or count on it",               c:"re·li·a·ble" },
+      { w:"invertebrate", m:"an animal with no spine (backbone)",            c:"in·ver·te·brate" },
+      { w:"segment",      m:"one piece or part of something",                c:"seg·ment" },
+      { w:"decay",        m:"to rot and slowly break down",                  c:"de·cay" },
+      { w:"ancient",      m:"very, very old — from long ago",                c:"an·cient" },
+      { w:"inflate",      m:"to fill with air and get bigger",               c:"in·flate" },
+      { w:"discourage",   m:"to try to stop someone from doing something",   c:"dis·cour·age" },
+      { w:"exoskeleton",  m:"hard \"bones\" on the outside of an animal's body", c:"ex·o·skel·e·ton" },
+      { w:"armor",        m:"a hard cover that protects the body",           c:"ar·mor" },
+      { w:"camouflage",   m:"colors or shapes that help an animal hide",     c:"cam·ou·flage" },
+      { w:"threaten",     m:"to say or show you might hurt someone",         c:"threat·en" },
+      { w:"survive",      m:"to stay alive",                                 c:"sur·vive" },
+      { w:"defend",       m:"to protect from an attack",                     c:"de·fend" },
+      { w:"defense mechanism", m:"a way an animal protects itself — spines, ink, playing dead", c:"de·fense mech·a·nism" },
+    ],
+    levels: [
+      { n:1, name:"Short & Sweet",  emoji:"🌱", ws:["react","decay","armor","bright","spines"] },
+      { n:2, name:"Six Letters",    emoji:"🌿", ws:["lethal","defend","ancient","inflate","respond"] },
+      { n:3, name:"Getting Longer", emoji:"🌳", ws:["warning","species","segment","survive","imagery"] },
+      { n:4, name:"Climbing Up",    emoji:"🌲", ws:["research","reliable","reaction","response","threaten"] },
+      { n:5, name:"Big Words",      emoji:"⛰️", ws:["omnivore","carnivore","herbivore","camouflage","discourage"] },
+      { n:6, name:"Champion Words", emoji:"🏔️", ws:["exoskeleton","elaboration","invertebrate","defense mechanism"] },
+    ],
+    sets: [
+      { t:"动物分类与身体 Animal groups & bodies", ws:["carnivore","herbivore","omnivore","species","invertebrate","exoskeleton","segment","spines","armor"] },
+      { t:"危险与防御 Danger & defense", ws:["bright","warning","lethal","threaten","discourage","camouflage","inflate","defend","survive","defense mechanism"] },
+      { t:"反应与写作 Reacting & writing", ws:["respond","response","react","reaction","research","reliable","elaboration","imagery","ancient","decay"] },
+    ],
+  },
 ];
 
 /* Chinese meaning for the word list, shared by every week since most words
    carry over. A new word needs a line here too. */
 const ZH = {
+  "bright":"明亮的；鲜艳的", "warning":"警告", "respond":"回应；作出反应", "react":"反应",
+  "reaction":"反应", "lethal":"致命的", "spines":"刺；棘刺", "elaboration":"详细阐述",
   "line":"诗行", "stanza":"诗节", "alliteration":"头韵", "rhyme":"押韵",
   "rhythm":"节奏；韵律", "imagery":"意象", "onomatopoeia":"拟声词", "infer":"推断",
   "splattered":"溅满的", "depend":"依靠；取决于", "glazed":"上了釉的；裹着糖霜的",
