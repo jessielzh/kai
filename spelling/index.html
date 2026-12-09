@@ -325,6 +325,7 @@ input.bad{border-color:var(--warn)}
     <div class="seg sub" id="seg">
       <button data-view="one">1️⃣ One</button>
       <button data-view="levels">🎮 Levels</button>
+      <button data-view="new">🆕 New</button>
       <button data-view="all">📋 Test all</button>
     </div>
 
@@ -336,6 +337,18 @@ input.bad{border-color:var(--warn)}
     </div>
 
     <div class="stack" id="levels" data-view-panel="levels"></div>
+
+    <!-- Only the words that first appear this week — the carried-over ones
+         he has already met, so these are the ones that need the extra work. -->
+    <div class="stack" data-view-panel="new" hidden>
+      <button class="btn" id="practice-new">📖 Practice new words <span data-newcount></span>
+        <small>See each new word and copy it</small></button>
+      <button class="btn primary" id="test-new">✍️ Test new words <span data-newcount></span>
+        <small>Only this week's new words, shuffled — score at the end</small></button>
+      <p class="lasttest" id="lastnew" hidden></p>
+      <p class="legend" style="text-align:left;margin:8px 0 2px"><b>New this week</b> — tap one to practise it alone</p>
+      <div id="news" class="stack" style="margin-bottom:0"></div>
+    </div>
 
     <div class="stack" data-view-panel="all" hidden>
       <button class="btn" id="practice-all">📖 Practice all <span data-count></span>
@@ -960,7 +973,14 @@ WEEKS.forEach(wk => wk.words.forEach(o => {
 }));
 
 /* The active week. Everything below reads these, not WEEKS directly. */
-let WEEK, TEST_DATE, WORDS, LEVELS, SETS;
+let WEEK, TEST_DATE, WORDS, LEVELS, SETS, NEW;
+
+/* A week's new words: the ones not on any earlier week's sheet. */
+function newWordsOf(wk){
+  const seen = new Set();
+  WEEKS.filter(x => x.date < wk.date).forEach(x => x.words.forEach(o => seen.add(o.w)));
+  return wk.words.filter(o => !seen.has(o.w));
+}
 
 const byWord  = w => WORDS.find(o => o.w === w);
 const wordsOf = n => LEVELS[n-1].ws.map(byWord);
@@ -998,6 +1018,7 @@ let stars = {};      // per level: best star count, 0-3
 let wordStars = {};
 let view  = "one";   // which Spelling view he last used
 let tab   = "mean";  // 🧠 Meaning or ✍️ Spelling, last used
+let lastNew = null;  // last 🆕 new-words test: {right, total, date}
 let lastAll = null;  // last Test all score: {right, total, date}
 /* Words he missed in Test all, listed under it for one-by-one practice.
    Every finished run replaces it; a run stopped early changes nothing. */
@@ -1015,17 +1036,18 @@ function load(){
   tab   = d.tab   || "mean";
   if(view === "mean"){ view = "levels"; tab = "mean"; }   // old 4-tab layout
   lastAll = d.lastAll || null;
+  lastNew = d.lastNew || null;
   toFix   = (d.toFix || []).filter(byWord);   // drop anything not on this week's list
   WORDS.forEach(o=>{ stats[o.w] = stats[o.w] || fresh(); });
 }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({stats, stars, wordStars, view, tab, lastAll, toFix})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({stats, stars, wordStars, view, tab, lastAll, lastNew, toFix})); }catch(e){}
 }
 /* Must drop the stored copy BEFORE rebuilding — calling load() here would just
    read last week's data straight back in and save() would re-persist it. */
 function wipe(){
   try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY+":mean"); localStorage.removeItem(KEY+":sets10"); }catch(e){}
-  stats = {}; stars = {}; wordStars = {}; lastAll = null; toFix = [];
+  stats = {}; stars = {}; wordStars = {}; lastAll = null; lastNew = null; toFix = [];
   WORDS.forEach(o=>{ stats[o.w] = fresh(); });
   save();
 }
@@ -1040,6 +1062,7 @@ function setWeek(name){
   const wk = WEEKS.find(w => w.week === name) || WEEKS[WEEKS.length-1];
   WEEK = wk.week; TEST_DATE = wk.date; WORDS = wk.words; LEVELS = wk.levels;
   SETS = wk.sets || chunkSets(WORDS);
+  NEW  = newWordsOf(wk);
   KEY = "kai-spelling:v2:" + (wk.key || WEEK);
   try{ localStorage.setItem(LAST, WEEK); }catch(e){}
   load();
@@ -1216,6 +1239,7 @@ function renderAll(){
   renderWeeks();
   $$("[data-week]").forEach(e => e.textContent = WEEK);
   $$("[data-count]").forEach(e => e.textContent = WORDS.length);
+  $$("[data-newcount]").forEach(e => e.textContent = NEW.length);
   renderHome();
   renderMean();
 }
@@ -1307,6 +1331,23 @@ function renderFixes(){
   hearRows("#fixes");
 }
 
+/* 🆕 New: this week's new words, one per row, in sheet order. */
+function renderNews(){
+  const fixed = o => stats[o.w].score >= GOAL;
+  const nxt   = NEW.find(o => !fixed(o));
+  $("#news").innerHTML = NEW.map((o,i)=> soloRow(o, i, o===nxt, fixed(o))).join("");
+  $$("#news [data-solo]").forEach(b =>
+    b.onclick = ()=>{ soloFrom = NEW.map(o => o.w); startSolo(b.dataset.solo, b.dataset.sgo); });
+  hearRows("#news");
+  const ln = $("#lastnew");
+  ln.hidden = !lastNew;
+  if(lastNew){
+    const day = new Date(lastNew.date+"T00:00:00")
+      .toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+    ln.innerHTML = `Last new-words test: <b>${lastNew.right} / ${lastNew.total}</b> · ${Math.round(100*lastNew.right/lastNew.total)}% · ${day}`;
+  }
+}
+
 function renderHome(){
   const need = WORDS.filter(o => stats[o.w].score < GOAL).length;
   const done = WORDS.length - need;
@@ -1319,6 +1360,7 @@ function renderHome(){
   renderLevels();
   renderSolos();
   renderFixes();
+  renderNews();
 
   const lt = $("#lasttest");
   lt.hidden = !lastAll;
@@ -1379,12 +1421,14 @@ let solved=new Set();
 /* "Test all" is a mock test: every word once, from scratch, scored on the
    first blind try. results[w] = {ok, typed}, set on that first try only. */
 let allTest=false, results={};
+/* true while a Test all / Practice all round runs on the 🆕 new words only. */
+let newOnly=false;
 
 /* A level runs in two passes over the SAME few words:
    warm up by copying them, then spell them blind. The repetition is the point —
    he asked to get familiar with a handful rather than face the whole list cold. */
 function startLevel(n, go){
-  levelNo = n; solo = null; allTest = false;
+  levelNo = n; solo = null; allTest = false; newOnly = false;
   if(!sessionStart) sessionStart = Date.now();
   if(go === "test") return startTestPass();   // straight to the blind pass
   mode = "practice";
@@ -1405,7 +1449,7 @@ function startTestPass(){
 /* One word, the same two passes: copy it, then spell it blind. Same shape as a
    level, just a queue of one — for the days when five words is four too many. */
 function startSolo(w, go){
-  solo = byWord(w); levelNo = 0; allTest = false;
+  solo = byWord(w); levelNo = 0; allTest = false; newOnly = false;
   if(!solo) return;
   if(!sessionStart) sessionStart = Date.now();
   if(go === "test") return startSoloTest();
@@ -1424,12 +1468,12 @@ function startSoloTest(){
 
 /* "Test all" is the dress rehearsal for Friday: the whole list every time,
    shuffled, regardless of what he has already learned — and a score at the end. */
-function startRound(m){
-  levelNo = 0; solo = null;
+function startRound(m, onlyNew){
+  levelNo = 0; solo = null; newOnly = !!onlyNew;
   if(!sessionStart) sessionStart = Date.now();
   mode = m;
   allTest = (m==="test"); results = {};
-  const pool = WORDS.slice();
+  const pool = (newOnly ? NEW : WORDS).slice();
   if(m==="test") shuffle(pool);
   queue = pool; at = 0; streak = 0; solved = new Set(); asks = {}; gotAt = {}; tally = {right:0,wrong:0};
   show("round");
@@ -1466,7 +1510,7 @@ function step(){
     ? `1️⃣ ${mode==="practice" ? "Warm up" : "Spell it"}`
     : levelNo
     ? `${LEVELS[levelNo-1].emoji} ${mode==="practice" ? "Warm up" : "Spell it"}`
-    : "All words";
+    : newOnly ? "🆕 New words" : "All words";
   const fire = streak >= 3 ? ` <span class="streak">🔥 ${streak} in a row</span>` : "";
   $("#pos").innerHTML = `${where} · ${at+1}/${queue.length}${fire}`;
   $("#fb").style.display = "none";
@@ -1698,31 +1742,35 @@ function finish(){
       acts.push(`<button class="btn primary" data-act="soloredo" style="text-align:center">↻ This word again</button>`);
     }
   } else if(allTest){
-    const total  = WORDS.length;
-    const right  = WORDS.filter(o => results[o.w] && results[o.w].ok).length;
-    const missed = WORDS.filter(o => results[o.w] && !results[o.w].ok);
+    const pool   = newOnly ? NEW : WORDS;
+    const total  = pool.length;
+    const right  = pool.filter(o => results[o.w] && results[o.w].ok).length;
+    const missed = pool.filter(o => results[o.w] && !results[o.w].ok);
     const pct    = Math.round(100*right/total);
     /* Only a run that reached the last word gets here — stopping early goes
        straight home and is not recorded as a test. Skips count as wrong. */
     const d = new Date();
-    lastAll = {right, total, date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-    toFix = missed.map(o => o.w);
+    const rec = {right, total, date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+    if(newOnly) lastNew = rec;                       // new-words run: own score, leaves Test all's list alone
+    else { lastAll = rec; toFix = missed.map(o => o.w); }
     missed.forEach(o => { wordStars[o.w] = 0; });   // a miss today outranks an old ⭐⭐⭐
     save(); renderHome();
 
     $("#done-emoji").textContent = pct===100 ? "🏆" : pct>=80 ? "🎉" : "💪";
     $("#done-stars").innerHTML   = `<div class="score">${right} / ${total}</div>`;
     $("#done-title").textContent = pct===100 ? "Perfect score!" : `${pct}%`;
-    $("#done-sub").textContent   = missed.length ? `${missed.length} to practise — they're waiting under Test all:` : "Every word right first try. Ready for Friday!";
+    $("#done-sub").textContent   = missed.length
+      ? (newOnly ? `${missed.length} to practise — tap them under 🆕 New:` : `${missed.length} to practise — they're waiting under Test all:`)
+      : (newOnly ? "Every new word right first try!" : "Every word right first try. Ready for Friday!");
 
     const li = (o, right) => `<li><b>${o.w}<span class="cn">${o.zh||""}</span></b>${right}</li>`;
     const list = $("#done-list");
     list.innerHTML =
       missed.map(o => li(o, `<span class="typed">${results[o.w].skipped ? "skipped" : results[o.w].typed}</span>`)).join("");
     list.hidden = !missed.length;
-    acts.push(`<button class="btn primary" data-act="testall" style="text-align:center">↻ Test all again</button>`);
+    acts.push(`<button class="btn primary" data-act="testall" style="text-align:center">↻ ${newOnly ? "Test new words again" : "Test all again"}</button>`);
   } else {
-    const need = WORDS.filter(o=>stats[o.w].score<GOAL).length;
+    const need = (newOnly ? NEW : WORDS).filter(o=>stats[o.w].score<GOAL).length;
     const perfect = tally.wrong===0 && tally.right>0;
     $("#done-emoji").textContent = perfect ? "🏆" : need===0 ? "🎉" : "💪";
     $("#done-stars").innerHTML   = "";
@@ -1740,7 +1788,7 @@ function finish(){
     box.textContent = `🎈 You've been working ${minutes} minutes — time for a break!`;
     acts.length = 0;                       // make stopping the obvious choice
     acts.push(`<button class="btn primary" data-act="home" style="text-align:center">Done for today 🎈</button>`);
-    acts.push(`<button class="btn" data-act="${solo ? "solonext" : allTest ? "testall" : "next"}" style="text-align:center">${solo ? "One more word" : allTest ? "Test all again" : "One more level"}</button>`);
+    acts.push(`<button class="btn" data-act="${solo ? "solonext" : allTest ? "testall" : "next"}" style="text-align:center">${solo ? "One more word" : allTest ? (newOnly ? "Test new words again" : "Test all again") : "One more level"}</button>`);
   } else {
     box.hidden = true;
   }
@@ -1752,7 +1800,7 @@ function finish(){
     // New words -> warm up first. Same words again -> he just did them, go straight to the test.
     if(a==="next"){ const m = LEVELS.find(x=>x.n>levelNo); return m ? startLevel(m.n,"practice") : goHome(); }
     if(a==="redo") return startLevel(levelNo, "test");
-    if(a==="testall") return startRound("test");
+    if(a==="testall") return startRound("test", newOnly);
     // New word -> warm up first. Same word again -> he just saw it, go straight to the test.
     if(a==="solonext"){ const n = solo && soloAfter(solo.w); return n ? startSolo(n.w,"practice") : goHome(); }
     if(a==="soloredo") return startSolo(solo.w, "test");
@@ -1998,6 +2046,8 @@ $("#ready-go").onclick     = ()=> solo ? startSoloTest() : startTestPass();
 $("#ready-later").onclick  = goHome;
 $("#test-all").onclick     = ()=> startRound("test");
 $("#practice-all").onclick = ()=> startRound("practice");
+$("#test-new").onclick     = ()=> startRound("test", true);
+$("#practice-new").onclick = ()=> startRound("practice", true);
 
 /* Three ways to work: short levels, one word at a time, or the whole list.
    Remembered between visits. */
