@@ -878,6 +878,59 @@ const WEEKS = [
       { t:"反应与写作 Reacting & writing", ws:["respond","response","react","reaction","research","reliable","elaboration","imagery","ancient","decay"] },
     ],
   },
+
+  /* Week 16 sheet (glue spelling test, workbook p.70) — story-writing words,
+     plus feelings and nature. The meaning column was blank, so these are
+     ours. "leaf → leaves" is tested as two words. The last four, and
+     inflate, carry over. Test date assumed Fri Dec 18. */
+  {
+    week: "Dec 18",
+    date: "2026-12-18",
+    words: [
+      { w:"narrative",    m:"writing that tells a story", c:"nar·ra·tive" },
+      { w:"character",    m:"a person or animal in a story", c:"char·ac·ter" },
+      { w:"setting",      m:"where and when a story happens", c:"set·ting" },
+      { w:"problem",      m:"the trouble a character has to fix", c:"prob·lem" },
+      { w:"climax",       m:"the most exciting part of a story", c:"cli·max" },
+      { w:"solution",     m:"how the problem gets fixed", c:"so·lu·tion" },
+      { w:"conclusion",   m:"the ending of a story or essay", c:"con·clu·sion" },
+      { w:"dialogue",     m:"the words characters say to each other", c:"di·a·logue" },
+      { w:"sensory",      m:"about what you see, hear, smell, taste or touch", c:"sen·so·ry" },
+      { w:"transitions",  m:"words that link ideas, like first, next and then", c:"tran·si·tions" },
+      { w:"choose",       m:"to pick the one you want" },
+      { w:"choice",       m:"what you pick, or the chance to pick" },
+      { w:"realistic",    m:"like real life — it could really happen", c:"re·al·is·tic" },
+      { w:"interact",     m:"to talk to or do things with others", c:"in·ter·act" },
+      { w:"butterflies",  m:"insects with big, colorful wings", c:"but·ter·flies" },
+      { w:"glance",       m:"to take a quick look" },
+      { w:"tremble",      m:"to shake because you are scared or cold", c:"trem·ble" },
+      { w:"stripes",      m:"long, thin lines of color, like on a zebra" },
+      { w:"thought",      m:"an idea in your mind; also the past of think" },
+      { w:"panic",        m:"to suddenly feel so scared you can't think clearly", c:"pan·ic" },
+      { w:"inflate",      m:"to fill with air and get bigger",               c:"in·flate" },
+      { w:"swallow",      m:"to make food or drink go down your throat", c:"swal·low" },
+      { w:"frighten",     m:"to make someone scared", c:"fright·en" },
+      { w:"leaf",         m:"one flat, green part of a plant" },
+      { w:"leaves",       m:"more than one leaf" },
+      { w:"imagery",      m:"words that help you see a picture in your mind", c:"im·age·ry" },
+      { w:"elaboration",  m:"saying more about something to explain it",    c:"e·lab·o·ra·tion" },
+      { w:"defend",       m:"to protect from an attack",                     c:"de·fend" },
+      { w:"defense mechanism", m:"a way an animal protects itself — spines, ink, playing dead", c:"de·fense mech·a·nism" },
+    ],
+    levels: [
+      { n:1, name:"Short & Sweet", emoji:"🌱", ws:["leaf","leaves","panic","choose","choice"] },
+      { n:2, name:"Six Letters & Up", emoji:"🌿", ws:["climax","glance","defend","problem","setting"] },
+      { n:3, name:"Getting Longer", emoji:"🌳", ws:["sensory","tremble","stripes","thought","inflate"] },
+      { n:4, name:"Climbing Up", emoji:"🌲", ws:["swallow","imagery","solution","dialogue","interact"] },
+      { n:5, name:"Big Words", emoji:"⛰️", ws:["frighten","narrative","character","realistic","conclusion"] },
+      { n:6, name:"Champion Words", emoji:"🏔️", ws:["transitions","butterflies","elaboration","defense mechanism"] },
+    ],
+    sets: [
+      { t:"故事要素 Parts of a story", ws:["narrative","character","setting","problem","climax","solution","conclusion","dialogue","realistic","interact"] },
+      { t:"写作与动作 Writing & actions", ws:["sensory","imagery","elaboration","transitions","choose","choice","thought","glance","swallow"] },
+      { t:"害怕与动物 Fear & animals", ws:["tremble","panic","frighten","butterflies","stripes","inflate","leaf","leaves","defend","defense mechanism"] },
+    ],
+  },
 ];
 
 /* Chinese meaning for the word list, shared by every week since most words
@@ -922,6 +975,12 @@ const ZH = {
   "research":"研究；调查", "reliable":"可靠的；可信赖的", "evade":"逃避；躲开", "dodge":"闪躲；躲避",
   "invertebrate":"无脊椎动物", "carnivore":"食肉动物", "herbivore":"食草动物", "omnivore":"杂食动物",
   "segment":"部分；（身体的）节", "decay":"腐烂；腐朽", "ancient":"古代的；非常古老的", "inflate":"充气；鼓起",
+  "narrative":"叙事；记叙文", "character":"人物；角色", "setting":"（故事的）背景；时间和地点", "problem":"问题；难题",
+  "climax":"高潮（故事最紧张的部分）", "solution":"解决办法", "conclusion":"结尾；结论", "dialogue":"对话",
+  "sensory":"感官的", "transitions":"过渡词；过渡", "choose":"选择（动词）", "choice":"选择（名词）",
+  "realistic":"现实的；逼真的", "interact":"互动；交流", "butterflies":"蝴蝶（复数）", "glance":"瞥一眼；扫视",
+  "tremble":"发抖；颤抖", "stripes":"条纹", "thought":"想法；think 的过去式", "panic":"惊慌；恐慌",
+  "swallow":"吞下；咽下", "frighten":"使害怕；吓唬", "leaf":"叶子（单数）", "leaves":"叶子（复数）",
 };
 /* US IPA, same style as the History list. A new word needs a line here too. */
 const IPA = {
@@ -966,6 +1025,14 @@ const IPA = {
   "invertebrate":"/ɪnˈvɜːrtəbrət/", "carnivore":"/ˈkɑːrnəvɔːr/", "herbivore":"/ˈhɜːrbəvɔːr/",
   "omnivore":"/ˈɑːmnəvɔːr/", "segment":"/ˈseɡmənt/", "decay":"/dɪˈkeɪ/", "ancient":"/ˈeɪnʃənt/",
   "inflate":"/ɪnˈfleɪt/",
+  "narrative":"/ˈnærətɪv/", "character":"/ˈkærəktər/", "setting":"/ˈsetɪŋ/", "problem":"/ˈprɑːbləm/",
+  "climax":"/ˈklaɪmæks/", "solution":"/səˈluːʃən/", "conclusion":"/kənˈkluːʒən/", "dialogue":"/ˈdaɪəlɔːɡ/",
+  "sensory":"/ˈsensəri/", "transitions":"/trænˈzɪʃənz/", "choose":"/tʃuːz/", "choice":"/tʃɔɪs/",
+  "realistic":"/ˌriːəˈlɪstɪk/", "interact":"/ˌɪntərˈækt/", "butterflies":"/ˈbʌtərflaɪz/", "glance":"/ɡlæns/",
+  "tremble":"/ˈtrembəl/", "stripes":"/straɪps/", "thought":"/θɔːt/", "panic":"/ˈpænɪk/",
+  "swallow":"/ˈswɑːloʊ/", "frighten":"/ˈfraɪtən/", "leaf":"/liːf/", "leaves":"/liːvz/",
+  "bright":"/braɪt/", "warning":"/ˈwɔːrnɪŋ/", "respond":"/rɪˈspɑːnd/", "react":"/riˈækt/",
+  "reaction":"/riˈækʃən/", "lethal":"/ˈliːθəl/", "spines":"/spaɪnz/", "elaboration":"/ɪˌlæbəˈreɪʃən/",
 };
 WEEKS.forEach(wk => wk.words.forEach(o => {
   o.zh  = o.zh  || ZH[o.w]  || "";
